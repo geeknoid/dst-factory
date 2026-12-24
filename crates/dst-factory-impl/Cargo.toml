@@ -1,0 +1,19 @@
+[package]
+name = "dst-factory-impl"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Implementation of the procedural macro for the dst-factory crate"
+categories = ["development-tools::procedural-macro-helpers", "memory-management", "no-std"]
+keywords = ["memory", "no-std", "ffi", "dst", "proc-macro"]
+
+[dependencies]
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true }
+
+[lints]
+workspace = true

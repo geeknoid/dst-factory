@@ -1,0 +1,3 @@
+profile = "gamma"
+test-workspace = true
+minimum-test-timeout = 120

@@ -237,7 +237,7 @@ fn complex_fields_before_dst() {
     );
     assert_eq!(instance.coordinates, (1.0, -2.5, 3.0));
     assert_eq!(instance.tags, Some(vec!["tag1".to_string(), "tag2".to_string()]));
-    assert_eq!(&instance.raw_log, "Log entry data here"); // This test fails due to a bug in the macro
+    assert_eq!(&instance.raw_log, "Log entry data here");
 }
 
 #[make_dst_factory(build_where_clause)]
@@ -273,7 +273,7 @@ fn interaction_from_iter_derives() {
     let instance: Box<DerivedExampleStruct> = DerivedExampleStruct::build_derived(99, "derived_name");
     assert_eq!(instance.id_val, 99);
     assert_eq!(&instance.name_val, "derived_name");
-    assert!(!format!("{instance:?}").is_empty());
+    assert_ne!(format!("{instance:?}"), "");
 }
 
 #[test]
@@ -281,7 +281,7 @@ fn empty_dst_slice_data() {
     let empty_u16_data: &[u16] = &[];
     let instance: Box<BasicSliceStruct<u16>> = BasicSliceStruct::basic_slice_builder_from_slice(empty_u16_data.len(), empty_u16_data);
     assert_eq!(instance.id, 0);
-    assert!(instance.elements.is_empty());
+    assert_eq!(instance.elements, [0u16; 0]);
     assert_eq!(&instance.elements, empty_u16_data);
     let (_, mut elements_iter) = BasicSliceStruct::basic_slice_destructure(instance);
     assert_eq!(elements_iter.next(), None);
@@ -291,7 +291,7 @@ fn empty_dst_slice_data() {
 fn empty_dst_str_data() {
     let instance: Box<BasicStrStruct> = BasicStrStruct::basic_str_builder(0, "");
     assert_eq!(instance.id, 0);
-    assert!(instance.text_data.is_empty());
+    assert_eq!(&instance.text_data, "");
     assert_eq!(&instance.text_data, "");
 }
 
@@ -394,11 +394,11 @@ struct Node {
 fn dst_with_trait_object() {
     // allocate an instance with one implementation of the trait
     let a = Node::build(33, FortyTwoProducer {});
-    assert_eq!(42, a.producer.get_number());
+    assert_eq!(a.producer.get_number(), 42);
 
     // allocate an instance with another implementation of the trait
     let b = Node::build(33, TenProducer {});
-    assert_eq!(10, b.producer.get_number());
+    assert_eq!(b.producer.get_number(), 10);
 }
 
 #[make_dst_factory]
@@ -410,8 +410,8 @@ struct LifetimeBoundNode {
 #[test]
 fn dst_with_lifetime_bound_trait_object() {
     let a = LifetimeBoundNode::build(5, FortyTwoProducer {});
-    assert_eq!(42, a.producer.get_number());
-    assert_eq!(5, a.count);
+    assert_eq!(a.producer.get_number(), 42);
+    assert_eq!(a.count, 5);
 }
 
 #[make_dst_factory]
@@ -426,6 +426,7 @@ fn packed_struct() {
     let instance: Box<PackedStruct> = PackedStruct::build(0xDEAD_BEEF, "packed data");
 
     // SAFETY: `read_unaligned` has no alignment requirement; the pointer is valid and points to an initialized `u32`.
+    #[expect(unsafe_code, reason = "reading unaligned field from #[repr(packed)] struct in test")]
     let data = unsafe { read_unaligned(&raw const instance.data) };
 
     assert_eq!(data, 0xDEAD_BEEF);
@@ -558,6 +559,8 @@ fn error_paths() {
     t.compile_fail("tests/ui/no_comma_after_hash.rs");
     t.compile_fail("tests/ui/zeroable_str.rs");
     t.compile_fail("tests/ui/no_comma_after_zeroable.rs");
+    t.compile_fail("tests/ui/trait_lifetime_erasure.rs");
+    t.compile_fail("tests/ui/trait_non_send.rs");
 }
 
 // --- Clone tests ---
@@ -658,15 +661,19 @@ fn debug_impl_for_tuple_slice_dst() {
 fn eq_impl_for_dsts() {
     let original: Box<DebugEqHashStr> = DebugEqHashStr::build(9, "same");
     let cloned = original.clone();
-    let different: Box<DebugEqHashStr> = DebugEqHashStr::build(9, "different");
+    let different_tail: Box<DebugEqHashStr> = DebugEqHashStr::build(9, "different");
+    let different_header: Box<DebugEqHashStr> = DebugEqHashStr::build(10, "same");
     assert_eq!(original, cloned);
-    assert_ne!(original, different);
+    assert_ne!(original, different_tail);
+    assert_ne!(original, different_header);
 
     let left: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 3]);
     let right: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 3]);
-    let other: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 4]);
+    let other_tail: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 4]);
+    let other_header: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(2, &[1, 2, 3]);
     assert_eq!(left, right);
-    assert_ne!(left, other);
+    assert_ne!(left, other_tail);
+    assert_ne!(left, other_header);
 }
 
 #[test]
@@ -674,30 +681,48 @@ fn hash_impl_for_dsts() {
     let first_str: Box<DebugEqHashStr> = DebugEqHashStr::build(5, "hash me");
     let same_str: Box<DebugEqHashStr> = DebugEqHashStr::build(5, "hash me");
     let different_str: Box<DebugEqHashStr> = DebugEqHashStr::build(5, "hash someone else");
+    let different_header_str: Box<DebugEqHashStr> = DebugEqHashStr::build(6, "hash me");
     assert_eq!(hash_value(&*first_str), hash_value(&*same_str));
     assert_ne!(hash_value(&*first_str), hash_value(&*different_str));
+    assert_ne!(hash_value(&*first_str), hash_value(&*different_header_str));
 
     let first_slice: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(8, &[4, 5, 6]);
     let same_slice: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(8, &[4, 5, 6]);
     let different_slice: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(8, &[4, 5, 7]);
+    let different_header_slice: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(9, &[4, 5, 6]);
     assert_eq!(hash_value(&*first_slice), hash_value(&*same_slice));
     assert_ne!(hash_value(&*first_slice), hash_value(&*different_slice));
+    assert_ne!(hash_value(&*first_slice), hash_value(&*different_header_slice));
 }
 
 #[test]
 fn ord_impl_for_dsts() {
+    use core::cmp::Ordering as CmpOrdering;
+
     let apple: Box<DebugEqHashStr> = DebugEqHashStr::build(1, "apple");
+    let apple2: Box<DebugEqHashStr> = DebugEqHashStr::build(1, "apple");
     let banana: Box<DebugEqHashStr> = DebugEqHashStr::build(1, "banana");
     let higher_id: Box<DebugEqHashStr> = DebugEqHashStr::build(2, "apple");
-    assert!(apple < banana); // same id, "apple" < "banana"
-    assert!(apple < higher_id); // id 1 < id 2
-    assert!(banana < higher_id); // id 1 < id 2
+    assert!(apple < banana);
+    assert!(apple < higher_id);
+    assert!(banana < higher_id);
+    assert_eq!(Ord::cmp(&*apple, &*apple2), CmpOrdering::Equal);
+    assert_eq!(Ord::cmp(&*apple, &*banana), CmpOrdering::Less);
+    assert_eq!(Ord::cmp(&*banana, &*apple), CmpOrdering::Greater);
+    assert_eq!(Ord::cmp(&*apple, &*higher_id), CmpOrdering::Less);
+    assert_eq!(Ord::cmp(&*higher_id, &*apple), CmpOrdering::Greater);
 
     let small: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 3]);
+    let small2: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 3]);
     let larger_tail: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(1, &[1, 2, 4]);
     let larger_header: Box<DebugEqHashSliceTuple<u32>> = DebugEqHashSliceTuple::build_from_slice(2, &[1, 2, 3]);
-    assert!(small < larger_tail); // same header, [1,2,3] < [1,2,4]
-    assert!(small < larger_header); // header 1 < 2
+    assert!(small < larger_tail);
+    assert!(small < larger_header);
+    assert_eq!(Ord::cmp(&*small, &*small2), CmpOrdering::Equal);
+    assert_eq!(Ord::cmp(&*small, &*larger_tail), CmpOrdering::Less);
+    assert_eq!(Ord::cmp(&*larger_tail, &*small), CmpOrdering::Greater);
+    assert_eq!(Ord::cmp(&*small, &*larger_header), CmpOrdering::Less);
+    assert_eq!(Ord::cmp(&*larger_header, &*small), CmpOrdering::Greater);
 }
 
 // Trait object with Debug — exercises tail_bound's TraitObject arm
@@ -757,13 +782,14 @@ fn into_arc_handles_zero_sized_box_allocation() {
 
 #[test]
 fn into_arc_trait_object_preserves_drop_semantics() {
-    TRAIT_DROP_COUNT.store(0, Ordering::Relaxed);
+    let drops = Arc::new(AtomicUsize::new(0));
 
     {
         let boxed: Box<GreeterNode> = GreeterNode::build(
             2,
             HelloGreeter {
                 _data: "converted".to_string(),
+                drops: Arc::clone(&drops),
             },
         );
         let shared: Arc<GreeterNode> = GreeterNode::into_arc(boxed);
@@ -771,7 +797,7 @@ fn into_arc_trait_object_preserves_drop_semantics() {
         assert_eq!(shared.greeter.greet(), "hello");
     }
 
-    assert_eq!(TRAIT_DROP_COUNT.load(Ordering::Relaxed), 1);
+    assert_eq!(drops.load(Ordering::Relaxed), 1);
 }
 
 #[test]
@@ -849,14 +875,13 @@ fn destructurer_debug_impl() {
 
 use core::sync::atomic::{AtomicUsize, Ordering};
 
-static TRAIT_DROP_COUNT: AtomicUsize = AtomicUsize::new(0);
-
 trait Greeter {
     fn greet(&self) -> &'static str;
 }
 
 struct HelloGreeter {
     _data: String,
+    drops: Arc<AtomicUsize>,
 }
 
 impl Greeter for HelloGreeter {
@@ -867,7 +892,7 @@ impl Greeter for HelloGreeter {
 
 impl Drop for HelloGreeter {
     fn drop(&mut self) {
-        let _ = TRAIT_DROP_COUNT.fetch_add(1, Ordering::Relaxed);
+        let _ = self.drops.fetch_add(1, Ordering::Relaxed);
     }
 }
 
@@ -879,20 +904,21 @@ struct GreeterNode {
 
 #[test]
 fn trait_object_with_drop_impl() {
-    TRAIT_DROP_COUNT.store(0, Ordering::Relaxed);
+    let drops = Arc::new(AtomicUsize::new(0));
 
     {
         let instance: Box<GreeterNode> = GreeterNode::build(
             1,
             HelloGreeter {
                 _data: "heap data".to_string(),
+                drops: Arc::clone(&drops),
             },
         );
         assert_eq!(instance.greeter.greet(), "hello");
         // instance drops here — should drop exactly once
     }
 
-    assert_eq!(TRAIT_DROP_COUNT.load(Ordering::Relaxed), 1);
+    assert_eq!(drops.load(Ordering::Relaxed), 1);
 }
 
 // --- Serde tests ---
@@ -956,7 +982,7 @@ mod serde_tests {
         let deserialized: Box<SerdeSlice> = serde_json::from_str(&json).unwrap();
 
         assert_eq!(original.tag, deserialized.tag);
-        assert!(deserialized.values.is_empty());
+        assert_eq!(deserialized.values, [0.0f32; 0]);
     }
 
     #[test]
@@ -1104,7 +1130,7 @@ mod serde_tests {
         let original: Box<SerdeOnlySlice> = SerdeOnlySlice::build_from_slice(&[]);
         let json = serde_json::to_string(&*original).unwrap();
         let deserialized: Box<SerdeOnlySlice> = serde_json::from_str(&json).unwrap();
-        assert!(deserialized.items.is_empty());
+        assert_eq!(deserialized.items, [0u16; 0]);
     }
 
     #[derive(Serialize)]
@@ -1279,6 +1305,42 @@ mod serde_tests {
         assert_eq!(Arc::strong_count(&wrapper.inner), 2);
         assert_eq!(&clone.message, "shared");
     }
+
+    #[test]
+    fn serde_escaped_and_utf8_strings() {
+        let json = r#"{"id":7,"message":"line1\n\"quoted\"\t\u00e9 \u{1f600} café"}"#;
+        // JSON does not support \u{...} syntax; use standard JSON \u00e9 and literal UTF-8.
+        let _ = json;
+        let valid_json = r#"{"id":7,"message":"line1\n\"quoted\"\t\u00e9 café 🚀"}"#;
+        let expected = "line1\n\"quoted\"\té café 🚀";
+
+        let boxed: Box<SerdeStr> = serde_json::from_str(valid_json).unwrap();
+        assert_eq!(boxed.id, 7);
+        assert_eq!(&boxed.message, expected);
+
+        let wrapped = format!(r#"{{"inner":{valid_json}}}"#);
+        let arc_wrap: WrapperArcStr = serde_json::from_str(&wrapped).unwrap();
+        assert_eq!(&arc_wrap.inner.message, expected);
+
+        let rc_wrap: WrapperRcStr = serde_json::from_str(&wrapped).unwrap();
+        assert_eq!(&rc_wrap.inner.message, expected);
+    }
+
+    #[test]
+    fn serde_error_paths() {
+        // Malformed JSON
+        assert!(serde_json::from_str::<Box<SerdeStr>>("{not json").is_err());
+        assert!(serde_json::from_str::<WrapperArcStr>(r#"{"inner":{not json}"#).is_err());
+        assert!(serde_json::from_str::<WrapperRcStr>(r#"{"inner":{not json}"#).is_err());
+
+        // Missing required fields
+        assert!(serde_json::from_str::<Box<SerdeStr>>(r#"{"id":1}"#).is_err());
+        assert!(serde_json::from_str::<Box<SerdeStr>>(r#"{"message":"hi"}"#).is_err());
+
+        // Wrong field types
+        assert!(serde_json::from_str::<Box<SerdeStr>>(r#"{"id":"bad","message":"hi"}"#).is_err());
+        assert!(serde_json::from_str::<Box<SerdeSlice>>(r#"{"tag":1,"values":["nope"]}"#).is_err());
+    }
 }
 
 // --- Arc tests ---
@@ -1333,7 +1395,7 @@ fn arc_only_str_dst_field() {
 fn arc_empty_dst_str_data() {
     let instance: Arc<BasicStrStruct> = BasicStrStruct::basic_str_builder_arc(0, "");
     assert_eq!(instance.id, 0);
-    assert!(instance.text_data.is_empty());
+    assert_eq!(&instance.text_data, "");
     assert_eq!(&instance.text_data, "");
 }
 
@@ -1363,7 +1425,7 @@ fn arc_empty_dst_slice_data() {
     let empty_u16_data: &[u16] = &[];
     let instance: Arc<BasicSliceStruct<u16>> = BasicSliceStruct::basic_slice_builder_arc_from_slice(empty_u16_data.len(), empty_u16_data);
     assert_eq!(instance.id, 0);
-    assert!(instance.elements.is_empty());
+    assert_eq!(instance.elements, [0u16; 0]);
     assert_eq!(&instance.elements, empty_u16_data);
 }
 
@@ -1422,10 +1484,10 @@ fn arc_build_with_too_few_items() {
 #[test]
 fn arc_with_trait_object() {
     let a: Arc<Node> = Node::build_arc(33, FortyTwoProducer {});
-    assert_eq!(42, a.producer.get_number());
+    assert_eq!(a.producer.get_number(), 42);
 
     let b: Arc<Node> = Node::build_arc(33, TenProducer {});
-    assert_eq!(10, b.producer.get_number());
+    assert_eq!(b.producer.get_number(), 10);
 }
 
 #[test]
@@ -1437,28 +1499,29 @@ fn arc_only_trait_dst_field() {
 #[test]
 fn arc_with_lifetime_bound_trait_object() {
     let a: Arc<LifetimeBoundNode> = LifetimeBoundNode::build_arc(5, FortyTwoProducer {});
-    assert_eq!(42, a.producer.get_number());
-    assert_eq!(5, a.count);
+    assert_eq!(a.producer.get_number(), 42);
+    assert_eq!(a.count, 5);
 }
 
 // Arc + trait object with Drop (verifies mem::forget fix)
 
 #[test]
 fn arc_trait_object_with_drop_impl() {
-    TRAIT_DROP_COUNT.store(0, Ordering::Relaxed);
+    let drops = Arc::new(AtomicUsize::new(0));
 
     {
         let instance: Arc<GreeterNode> = GreeterNode::build_arc(
             1,
             HelloGreeter {
                 _data: "heap data".to_string(),
+                drops: Arc::clone(&drops),
             },
         );
         assert_eq!(instance.greeter.greet(), "hello");
         // instance drops here — should drop exactly once
     }
 
-    assert_eq!(TRAIT_DROP_COUNT.load(Ordering::Relaxed), 1);
+    assert_eq!(drops.load(Ordering::Relaxed), 1);
 }
 
 // Arc shared ownership (Clone is free)
@@ -1540,6 +1603,7 @@ fn arc_packed_struct() {
     let instance: Arc<PackedStruct> = PackedStruct::build_arc(0xDEAD_BEEF, "packed data");
 
     // SAFETY: `read_unaligned` has no alignment requirement; the pointer is valid and points to an initialized `u32`.
+    #[expect(unsafe_code, reason = "reading unaligned field from #[repr(packed)] struct in test")]
     let data = unsafe { read_unaligned(&raw const instance.data) };
 
     assert_eq!(data, 0xDEAD_BEEF);
@@ -1658,7 +1722,7 @@ fn rc_only_str_dst_field() {
 fn rc_empty_dst_str_data() {
     let instance: Rc<BasicStrStruct> = BasicStrStruct::basic_str_builder_rc(0, "");
     assert_eq!(instance.id, 0);
-    assert!(instance.text_data.is_empty());
+    assert_eq!(&instance.text_data, "");
 }
 
 // Rc + slice (from_slice)
@@ -1687,7 +1751,7 @@ fn rc_empty_dst_slice_data() {
     let empty_u16_data: &[u16] = &[];
     let instance: Rc<BasicSliceStruct<u16>> = BasicSliceStruct::basic_slice_builder_rc_from_slice(empty_u16_data.len(), empty_u16_data);
     assert_eq!(instance.id, 0);
-    assert!(instance.elements.is_empty());
+    assert_eq!(instance.elements, [0u16; 0]);
 }
 
 // Rc + slice (from iterator)
@@ -1739,10 +1803,10 @@ fn rc_build_with_too_few_items() {
 #[test]
 fn rc_with_trait_object() {
     let a: Rc<Node> = Node::build_rc(33, FortyTwoProducer {});
-    assert_eq!(42, a.producer.get_number());
+    assert_eq!(a.producer.get_number(), 42);
 
     let b: Rc<Node> = Node::build_rc(33, TenProducer {});
-    assert_eq!(10, b.producer.get_number());
+    assert_eq!(b.producer.get_number(), 10);
 }
 
 #[test]
@@ -1754,27 +1818,28 @@ fn rc_only_trait_dst_field() {
 #[test]
 fn rc_with_lifetime_bound_trait_object() {
     let a: Rc<LifetimeBoundNode> = LifetimeBoundNode::build_rc(5, FortyTwoProducer {});
-    assert_eq!(42, a.producer.get_number());
-    assert_eq!(5, a.count);
+    assert_eq!(a.producer.get_number(), 42);
+    assert_eq!(a.count, 5);
 }
 
 // Rc + trait object with Drop (verifies mem::forget fix)
 
 #[test]
 fn rc_trait_object_with_drop_impl() {
-    TRAIT_DROP_COUNT.store(0, Ordering::Relaxed);
+    let drops = Arc::new(AtomicUsize::new(0));
 
     {
         let instance: Rc<GreeterNode> = GreeterNode::build_rc(
             1,
             HelloGreeter {
                 _data: "heap data".to_string(),
+                drops: Arc::clone(&drops),
             },
         );
         assert_eq!(instance.greeter.greet(), "hello");
     }
 
-    assert_eq!(TRAIT_DROP_COUNT.load(Ordering::Relaxed), 1);
+    assert_eq!(drops.load(Ordering::Relaxed), 1);
 }
 
 // Rc shared ownership (Clone is free)
@@ -1848,6 +1913,7 @@ fn rc_packed_struct() {
     let instance: Rc<PackedStruct> = PackedStruct::build_rc(0xDEAD_BEEF, "packed data");
 
     // SAFETY: `read_unaligned` has no alignment requirement; the pointer is valid and points to an initialized `u32`.
+    #[expect(unsafe_code, reason = "reading unaligned field from #[repr(packed)] struct in test")]
     let data = unsafe { read_unaligned(&raw const instance.data) };
 
     assert_eq!(data, 0xDEAD_BEEF);

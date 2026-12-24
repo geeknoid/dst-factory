@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 - 2026-12-24
+
+- Added `core::alloc::Allocator` support for `Box<T, A>` (`*_in` factories, allocator-generic `destructure`/`*Iter`, `Clone`, and `into_arc`/`into_rc`)
+- Fixed soundness bugs in generated code: preserved `dyn Trait` lifetime and `Send`/`Sync` bounds, replaced `header_layout` with `Layout::for_value_raw` for `#[repr(C)]`/`#[repr(align)]`/`#[repr(packed)]` structs, eliminated slice/str wide-pointer `transmute`s, and made `Drop` cleanup and `into_arc`/`into_rc` panic-safe
+- Improved `serde` support: forwarded struct generics, supported non-`Copy` slice tails, enabled borrowed `Cow<str>` in `no_std`, and consolidated generated shadow structs
+- Improved runtime and compile-time performance: added `Iterator::size_hint` and `Send`/`Sync` on destructurer iterators, used `alloc_zeroed` for zeroed `Arc`/`Rc` buffers, cloned `[T]` tails directly, switched `syn` to the `derive` feature, and emitted aligned pointer operations for non-packed structs
+- Split macro code generation into `dst-factory-impl` so the workspace supports direct unit/expansion tests and `cargo-gamma` mutation testing
+- Bumped MSRV to Rust 1.100.0, updated dependencies, expanded test and doc coverage, and upgraded CI tooling (`cargo-gamma`, `cargo-spellotron`, `cargo-unused-deps`, hardened `deny.toml`, `--locked` builds, and SHA-pinned GitHub Actions)
+
 ## 0.8.0 - 2026-06-30
 
 - Add support for arena-based allocations.

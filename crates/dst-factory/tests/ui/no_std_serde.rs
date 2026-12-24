@@ -1,5 +1,8 @@
 
-#![allow(dead_code)]
+#![no_std]
+#![expect(dead_code, reason = "compile-pass test for no_std serde macro expansion")]
+
+extern crate std as _std;
 
 extern crate alloc;
 

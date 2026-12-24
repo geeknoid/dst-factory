@@ -1,6 +1,9 @@
 //! Integration tests for the `arena` flag in `#[make_dst_factory(arena)]`.
 
 use core::sync::atomic::{AtomicUsize, Ordering};
+use std::panic::catch_unwind;
+use std::sync::Arc;
+
 use dst_factory::make_dst_factory;
 use multitude::{Arc as MArc, Arena, Box as MBox, Rc as MRc};
 
@@ -157,7 +160,7 @@ fn existing_factories_still_work() {
     assert_eq!(boxed.age, 10);
     assert_eq!(&boxed.name, "Boxed");
 
-    let arced: std::sync::Arc<User> = User::build_arc(20, "Arced");
+    let arced: Arc<User> = User::build_arc(20, "Arced");
     assert_eq!(arced.age, 20);
     assert_eq!(&arced.name, "Arced");
 
@@ -254,18 +257,17 @@ fn arena_box_rc_non_send_elements() {
 // the backing storage (so it is not reclaimed), but leaking the elements' `Drop`
 // would be observable - hence the build's per-element cleanup guard.
 
-static ARENA_ELEM_DROPS: AtomicUsize = AtomicUsize::new(0);
-
-struct ArenaDropElem;
+struct ArenaDropElem(Arc<AtomicUsize>);
 
 impl Drop for ArenaDropElem {
     fn drop(&mut self) {
-        let _ = ARENA_ELEM_DROPS.fetch_add(1, Ordering::Relaxed);
+        let _ = self.0.fetch_add(1, Ordering::Relaxed);
     }
 }
 
 struct PanicAfterTwoElems {
     produced: usize,
+    drops: Arc<AtomicUsize>,
 }
 
 impl Iterator for PanicAfterTwoElems {
@@ -273,7 +275,7 @@ impl Iterator for PanicAfterTwoElems {
     fn next(&mut self) -> Option<ArenaDropElem> {
         assert!(self.produced != 2, "iterator boom");
         self.produced += 1;
-        Some(ArenaDropElem)
+        Some(ArenaDropElem(Arc::clone(&self.drops)))
     }
 }
 
@@ -287,19 +289,183 @@ impl ExactSizeIterator for PanicAfterTwoElems {
 fn arena_iter_panic_drops_initialized_tail() {
     // The Box and Rc variants share the same iterator factory; verify both drop
     // exactly the two elements written before the iterator panics.
-    ARENA_ELEM_DROPS.store(0, Ordering::Relaxed);
-    let result = std::panic::catch_unwind(|| {
+    let drops = Arc::new(AtomicUsize::new(0));
+    let drops_clone = Arc::clone(&drops);
+    let result = catch_unwind(move || {
         let arena = Arena::new();
-        let _: MBox<Generic<ArenaDropElem>> = Generic::build_arena_box(&arena, 7, PanicAfterTwoElems { produced: 0 });
+        let _: MBox<Generic<ArenaDropElem>> = Generic::build_arena_box(
+            &arena,
+            7,
+            PanicAfterTwoElems {
+                produced: 0,
+                drops: drops_clone,
+            },
+        );
     });
     assert!(result.is_err(), "build should have panicked");
-    assert_eq!(ARENA_ELEM_DROPS.load(Ordering::Relaxed), 2);
+    assert_eq!(drops.load(Ordering::Relaxed), 2);
 
-    ARENA_ELEM_DROPS.store(0, Ordering::Relaxed);
-    let result = std::panic::catch_unwind(|| {
+    let drops = Arc::new(AtomicUsize::new(0));
+    let drops_clone = Arc::clone(&drops);
+    let result = catch_unwind(move || {
         let arena = Arena::new();
-        let _: MRc<Generic<ArenaDropElem>> = Generic::build_arena_rc(&arena, 9, PanicAfterTwoElems { produced: 0 });
+        let _: MRc<Generic<ArenaDropElem>> = Generic::build_arena_rc(
+            &arena,
+            9,
+            PanicAfterTwoElems {
+                produced: 0,
+                drops: drops_clone,
+            },
+        );
     });
     assert!(result.is_err(), "build should have panicked");
-    assert_eq!(ARENA_ELEM_DROPS.load(Ordering::Relaxed), 2);
+    assert_eq!(drops.load(Ordering::Relaxed), 2);
+}
+
+// ── Arena iterator length-mismatch, header drop on panic, non-ZST Drop trait tail ──
+
+struct LyingIter {
+    reported: usize,
+    actual: usize,
+    emitted: usize,
+}
+
+impl Iterator for LyingIter {
+    type Item = u32;
+    fn next(&mut self) -> Option<u32> {
+        (self.emitted < self.actual).then(|| {
+            self.emitted += 1;
+            1
+        })
+    }
+}
+
+impl ExactSizeIterator for LyingIter {
+    fn len(&self) -> usize {
+        self.reported
+    }
+}
+
+#[test]
+#[should_panic(expected = "Mismatch between iterator-reported length")]
+fn arena_arc_iter_too_many_items_panics() {
+    let arena = Arena::new();
+    let _: MArc<Generic<u32>> = Generic::build_arena_arc(
+        &arena,
+        1,
+        LyingIter {
+            reported: 2,
+            actual: 4,
+            emitted: 0,
+        },
+    );
+}
+
+#[test]
+#[should_panic(expected = "Mismatch between iterator-reported length")]
+fn arena_box_iter_too_few_items_panics() {
+    let arena = Arena::new();
+    let _: MBox<Generic<u32>> = Generic::build_arena_box(
+        &arena,
+        1,
+        LyingIter {
+            reported: 4,
+            actual: 2,
+            emitted: 0,
+        },
+    );
+}
+
+#[test]
+#[should_panic(expected = "Mismatch between iterator-reported length")]
+fn arena_rc_iter_too_many_items_panics() {
+    let arena = Arena::new();
+    let _: MRc<Generic<u32>> = Generic::build_arena_rc(
+        &arena,
+        1,
+        LyingIter {
+            reported: 1,
+            actual: 3,
+            emitted: 0,
+        },
+    );
+}
+
+struct DropHeader {
+    drops: Arc<AtomicUsize>,
+}
+
+impl Drop for DropHeader {
+    fn drop(&mut self) {
+        let _ = self.drops.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+#[make_dst_factory(arena)]
+struct ArenaDropHeaderStruct<T> {
+    header: DropHeader,
+    data: [T],
+}
+
+#[test]
+fn arena_iter_panic_drops_header_and_initialized_tail() {
+    let header_drops = Arc::new(AtomicUsize::new(0));
+    let elem_drops = Arc::new(AtomicUsize::new(0));
+
+    let header_drops_clone = Arc::clone(&header_drops);
+    let elem_drops_clone = Arc::clone(&elem_drops);
+    let result = catch_unwind(move || {
+        let arena = Arena::new();
+        let _: MBox<ArenaDropHeaderStruct<ArenaDropElem>> = ArenaDropHeaderStruct::build_arena_box(
+            &arena,
+            DropHeader { drops: header_drops_clone },
+            PanicAfterTwoElems {
+                produced: 0,
+                drops: elem_drops_clone,
+            },
+        );
+    });
+
+    assert!(result.is_err());
+    assert_eq!(header_drops.load(Ordering::Relaxed), 1);
+    assert_eq!(elem_drops.load(Ordering::Relaxed), 2);
+}
+
+struct StatefulGreeter {
+    label: &'static str,
+    drops: Arc<AtomicUsize>,
+}
+
+impl Greeter for StatefulGreeter {
+    fn greet(&self) -> &'static str {
+        self.label
+    }
+}
+
+impl Drop for StatefulGreeter {
+    fn drop(&mut self) {
+        let _ = self.drops.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+#[test]
+fn arena_trait_object_non_zst_drop_runs_once() {
+    let drops = Arc::new(AtomicUsize::new(0));
+
+    {
+        let arena = Arena::new();
+        let boxed: MBox<Greeting> = Greeting::build_arena_box(
+            &arena,
+            7,
+            StatefulGreeter {
+                label: "Hola",
+                drops: Arc::clone(&drops),
+            },
+        );
+        assert_eq!(boxed.priority, 7);
+        assert_eq!(boxed.greeter.greet(), "Hola");
+        assert_eq!(drops.load(Ordering::Relaxed), 0);
+    }
+
+    assert_eq!(drops.load(Ordering::Relaxed), 1);
 }

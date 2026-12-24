@@ -49,7 +49,7 @@ fn main() {
 
     // Create a Credential instance.
     let cred: Box<Credential> = Credential::build_from_slice(60, &[0, 1, 2, 3]);
-    println!("TTL: {}", &cred.ttl);
+    println!("TTL: {}", cred.ttl);
     println!("Key: {:?}", &cred.key);
 
     // Tail data is mutable when you have unique access.
@@ -72,7 +72,7 @@ fn main() {
     // Create a Traity instance.
     let my_struct = MyStruct {};
     let traity: Box<Traity> = Traity::build(100, my_struct);
-    println!("Traity TTL: {}", &traity.ttl);
+    println!("Traity TTL: {}", traity.ttl);
     println!("Traity data: {}", traity.data.get_42());
 
     // Trait objects work with Arc and Rc too.

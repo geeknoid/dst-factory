@@ -1,6 +1,6 @@
 use dst_factory::make_dst_factory;
 
-#[allow(non_camel_case_types)]
+#[expect(non_camel_case_types, reason = "intentionally shadows primitive str to test macro rejection")]
 type str = String;
 
 #[make_dst_factory]

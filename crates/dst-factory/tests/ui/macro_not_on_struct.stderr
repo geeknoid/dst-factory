@@ -1,4 +1,4 @@
-error: expected `struct`
+error: expected one of: `struct`, `enum`, `union`
  --> tests/ui/macro_not_on_struct.rs:4:1
   |
 4 | fn main() {
