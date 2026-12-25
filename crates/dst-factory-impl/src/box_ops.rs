@@ -145,14 +145,14 @@ fn destructurer_iterator_drop_impl(
 ) -> TokenStream {
     let drop_elem = if is_packed {
         quote! {
-            // SAFETY: `self.index < self.len`, so the element is initialized; `read_unaligned`
+            // SAFETY: `idx < len`, so the element is initialized; `read_unaligned`
             // moves it out to drop without requiring alignment.
-            let _ = unsafe { self.ptr.add(self.index).read_unaligned() };
+            let _ = unsafe { ptr.add(idx).read_unaligned() };
         }
     } else {
         quote! {
-            // SAFETY: `self.index < self.len`, so the element is properly aligned and initialized.
-            unsafe { ::core::ptr::drop_in_place(self.ptr.add(self.index)); }
+            // SAFETY: `idx < len`, so the element is properly aligned and initialized.
+            unsafe { ::core::ptr::drop_in_place(ptr.add(idx)); }
         }
     };
 
@@ -185,6 +185,27 @@ fn destructurer_iterator_drop_impl(
                     }
                 }
 
+                struct RemainingGuard<'a, T> {
+                    ptr: *mut T,
+                    index: &'a mut usize,
+                    len: usize,
+                }
+
+                impl<T> ::core::ops::Drop for RemainingGuard<'_, T> {
+                    #[allow(
+                        clippy::zst_offset,
+                        reason = "tail element type may be zero-sized in generic or ZST DST structs"
+                    )]
+                    fn drop(&mut self) {
+                        let ptr = self.ptr;
+                        while *self.index < self.len {
+                            let idx = *self.index;
+                            *self.index += 1;
+                            #drop_elem
+                        }
+                    }
+                }
+
                 let _dealloc = DeallocGuard {
                     free_ptr: self.free_ptr,
                     layout: self.layout,
@@ -192,10 +213,19 @@ fn destructurer_iterator_drop_impl(
                 };
 
                 if ::core::mem::needs_drop::<#tail_type>() {
-                    while self.index < self.len {
+                    let guard = RemainingGuard {
+                        ptr: self.ptr,
+                        index: &mut self.index,
+                        len: self.len,
+                    };
+                    let ptr = guard.ptr;
+                    let len = guard.len;
+                    while *guard.index < len {
+                        let idx = *guard.index;
+                        *guard.index += 1;
                         #drop_elem
-                        self.index += 1;
                     }
+                    ::core::mem::forget(guard);
                 }
             }
         }

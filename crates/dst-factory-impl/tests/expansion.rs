@@ -239,6 +239,7 @@ fn trait_object_tail_implicit_and_explicit_bounds_and_arena() {
     let implicit = expand_str(
         quote! { pub, debug, eq, ord, hash, arena },
         quote! {
+            #[repr(C, align(64))]
             pub struct StaticObj {
                 pub id: u8,
                 pub inner: dyn MyTrait + Send + Sync,
@@ -251,6 +252,7 @@ fn trait_object_tail_implicit_and_explicit_bounds_and_arena() {
             "G : MyTrait + Send + Sync + 'static + :: core :: marker :: Sized",
             "DynMetadata < dyn MyTrait + Send + Sync + 'static >",
             "__DstFactoryRawTraitPtr",
+            "Layout :: from_size_align (0 , 64usize)",
             "Layout :: for_value_raw (dummy_ptr)",
             "dyn MyTrait + Send + Sync : :: core :: fmt :: Debug",
             "dyn MyTrait + Send + Sync : :: core :: cmp :: PartialEq",

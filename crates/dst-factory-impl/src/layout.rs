@@ -95,7 +95,7 @@ pub(crate) fn trait_layout_tokens(
 ) -> TokenStream {
     let full_bounds = &trait_info.full_bounds;
     let raw_pair = raw_trait_ptr_type();
-    let overflow_check = trait_layout_overflow_check(&struct_info.header_types, trait_generic);
+    let overflow_check = trait_layout_overflow_check(&struct_info.header_types, struct_info.explicit_align, trait_generic);
 
     quote! {
         #raw_pair
@@ -119,11 +119,13 @@ pub(crate) fn trait_layout_tokens(
     }
 }
 
-/// Checks that the combined layout of all header fields and a concrete `dyn Trait`
-/// tail type `G` cannot exceed `isize::MAX` before calling `Layout::for_value_raw`.
-fn trait_layout_overflow_check(header_types: &[Type], trait_generic: &Ident) -> TokenStream {
+/// Checks that the combined layout of all header fields, any explicit `#[repr(align(N))]`,
+/// and a concrete `dyn Trait` tail type `G` cannot exceed `isize::MAX` before calling
+/// `Layout::for_value_raw`.
+fn trait_layout_overflow_check(header_types: &[Type], explicit_align: usize, trait_generic: &Ident) -> TokenStream {
     quote! {
-        let __dst_check_layout = ::core::alloc::Layout::new::<()>();
+        let __dst_check_layout = ::core::alloc::Layout::from_size_align(0, #explicit_align)
+            .expect("Struct exceeds maximum size allowed of isize::MAX");
         #(
             let __dst_check_layout = __dst_check_layout
                 .extend(::core::alloc::Layout::new::<#header_types>())

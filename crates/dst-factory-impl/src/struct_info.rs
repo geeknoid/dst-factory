@@ -1,11 +1,11 @@
 //! Struct analysis and metadata extraction for `#[make_dst_factory]`.
 
-use proc_macro2::TokenStream;
+use proc_macro2::{Group, TokenStream};
 use quote::{ToTokens, format_ident, quote};
 use syn::token::Comma;
 use syn::{
-    Attribute, Data, DataStruct, DeriveInput, Field, Fields, Generics, Ident, Index, Type, TypeParamBound, TypePath, TypeTraitObject,
-    parse::Result as SynResult, punctuated::Punctuated, token::Plus,
+    Attribute, Data, DataStruct, DeriveInput, Field, Fields, Generics, Ident, Index, LitInt, Type, TypeParamBound, TypePath,
+    TypeTraitObject, parse::Result as SynResult, punctuated::Punctuated, token::Plus,
 };
 
 use crate::macro_args::MacroArgs;
@@ -54,6 +54,7 @@ pub(crate) struct StructInfo<'a> {
     pub(crate) tail_param_ident: Ident,
     pub(crate) tail_kind: TailKind,
     pub(crate) is_packed: bool,
+    pub(crate) explicit_align: usize,
 }
 
 impl<'a> StructInfo<'a> {
@@ -62,11 +63,11 @@ impl<'a> StructInfo<'a> {
             return Err(syn::Error::new_spanned(input, "Expected a struct"));
         };
 
-        let is_packed = has_repr_packed(&input.attrs);
+        let (is_packed, explicit_align) = parse_repr_attrs(&input.attrs);
 
         match &data_struct.fields {
-            Fields::Named(named_fields) => Self::process_fields(input, data_struct, &named_fields.named, is_packed),
-            Fields::Unnamed(unnamed_fields) => Self::process_fields(input, data_struct, &unnamed_fields.unnamed, is_packed),
+            Fields::Named(named_fields) => Self::process_fields(input, data_struct, &named_fields.named, is_packed, explicit_align),
+            Fields::Unnamed(unnamed_fields) => Self::process_fields(input, data_struct, &unnamed_fields.unnamed, is_packed, explicit_align),
             Fields::Unit => Err(syn::Error::new_spanned(input, "Unit structs are not supported")),
         }
     }
@@ -76,6 +77,7 @@ impl<'a> StructInfo<'a> {
         data_struct: &'a DataStruct,
         fields: &'a Punctuated<Field, Comma>,
         is_packed: bool,
+        explicit_align: usize,
     ) -> SynResult<Self> {
         let Some(tail_field) = fields.last() else {
             return Err(syn::Error::new_spanned(input, "Struct must have at least one field"));
@@ -138,6 +140,7 @@ impl<'a> StructInfo<'a> {
             tail_param_ident,
             tail_kind,
             is_packed,
+            explicit_align,
         })
     }
 }
@@ -167,21 +170,28 @@ fn parse_trait_object(type_trait_object: &TypeTraitObject) -> SynResult<TraitObj
     Ok(TraitObjectInfo { full_bounds })
 }
 
-/// Returns `true` if any `#[repr(...)]` attribute on the struct specifies `packed`.
-fn has_repr_packed(attrs: &[Attribute]) -> bool {
-    attrs.iter().any(|attr| {
+/// Extracts `(is_packed, explicit_align)` from any `#[repr(...)]` attributes on the struct.
+fn parse_repr_attrs(attrs: &[Attribute]) -> (bool, usize) {
+    let mut packed = false;
+    let mut explicit_align = 1usize;
+    for attr in attrs {
         if !attr.path().is_ident("repr") {
-            return false;
+            continue;
         }
-        let mut packed = false;
         let _ = attr.parse_nested_meta(|meta| {
             if meta.path.is_ident("packed") {
                 packed = true;
+            } else if meta.path.is_ident("align")
+                && let Ok(content) = meta.input.parse::<Group>()
+                && let Ok(lit) = syn::parse2::<LitInt>(content.stream())
+                && let Ok(val) = lit.base10_parse::<usize>()
+            {
+                explicit_align = explicit_align.max(val);
             }
             Ok(())
         });
-        packed
-    })
+    }
+    (packed, explicit_align)
 }
 
 /// Returns a generic type parameter identifier for `Allocator` that does not

@@ -159,9 +159,10 @@ fn gen_into_ptr(macro_args: &MacroArgs, struct_info: &StructInfo, ptr: &PtrKind)
             unsafe {
                 ::core::ptr::copy_nonoverlapping(src_ptr.cast::<u8>(), fat_ptr.cast::<u8>(), layout.size());
             }
+            let result = #from_raw;
             if layout.size() != 0 {
                 // SAFETY: `src_ptr` was allocated from `alloc` with `layout`, and ownership of its
-                // bytes has been moved into `fat_ptr`.
+                // bytes has been moved into `result`.
                 unsafe {
                     ::core::alloc::Allocator::deallocate(
                         &alloc,
@@ -171,7 +172,7 @@ fn gen_into_ptr(macro_args: &MacroArgs, struct_info: &StructInfo, ptr: &PtrKind)
                 }
             }
 
-            #from_raw
+            result
         }
     }
 }

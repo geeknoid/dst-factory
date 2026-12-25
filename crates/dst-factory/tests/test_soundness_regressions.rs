@@ -122,10 +122,12 @@ fn niche_header_build_and_zeroed() {
 
 struct PanicOnDrop {
     should_panic: bool,
+    drops: Arc<AtomicUsize>,
 }
 
 impl Drop for PanicOnDrop {
     fn drop(&mut self) {
+        let _ = self.drops.fetch_add(1, Ordering::Relaxed);
         assert!(!self.should_panic, "element drop boom");
     }
 }
@@ -139,12 +141,22 @@ struct DestructurePanicDst<T> {
 #[test]
 fn destructure_iterator_deallocates_even_when_element_drop_panics() {
     let alloc = TrackAlloc::default();
+    let drops = Arc::new(AtomicUsize::new(0));
     let boxed = DestructurePanicDst::build_in(
         1,
         vec![
-            PanicOnDrop { should_panic: false },
-            PanicOnDrop { should_panic: true },
-            PanicOnDrop { should_panic: false },
+            PanicOnDrop {
+                should_panic: false,
+                drops: Arc::clone(&drops),
+            },
+            PanicOnDrop {
+                should_panic: true,
+                drops: Arc::clone(&drops),
+            },
+            PanicOnDrop {
+                should_panic: false,
+                drops: Arc::clone(&drops),
+            },
         ],
         alloc.clone(),
     );
@@ -156,6 +168,7 @@ fn destructure_iterator_deallocates_even_when_element_drop_panics() {
         drop(iter);
     }));
     assert!(res.is_err());
+    assert_eq!(drops.load(Ordering::Relaxed), 3);
     assert_eq!(alloc.stats.live_bytes.get(), 0);
 }
 
