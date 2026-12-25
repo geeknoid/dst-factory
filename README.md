@@ -199,8 +199,8 @@ The macro generates factory functions for three smart pointer types:
 |---------|---------------|----------|
 | [`Box<T>`](https://doc.rust-lang.org/stable/alloc/boxed/struct.Box.html) | *(none)* | Unique ownership |
 | [`Box<T, A>`](https://doc.rust-lang.org/stable/alloc/boxed/struct.Box.html) | `_in` | Unique ownership in a custom `core::alloc::Allocator` |
-| [`Arc<T>`](https://doc.rust-lang.org/stable/alloc/sync/struct.Arc.html) | `_arc` | Shared ownership, thread-safe (atomic refcount) |
-| [`Rc<T>`](https://doc.rust-lang.org/stable/alloc/rc/struct.Rc.html) | `_rc` | Shared ownership, single-threaded (non-atomic refcount) |
+| [`Arc<T>`](https://doc.rust-lang.org/stable/alloc/rcs/arc/struct.Arc.html) | `_arc` | Shared ownership, thread-safe (atomic refcount) |
+| [`Rc<T>`](https://doc.rust-lang.org/stable/alloc/rcs/rc/struct.Rc.html) | `_rc` | Shared ownership, single-threaded (non-atomic refcount) |
 | [`multitude::Arc<T>`](https://docs.rs/multitude/latest/multitude/struct.Arc.html) | `_arena_arc` | Arena-allocated, shared, thread-safe (requires `arena` flag and the [`multitude`](https://crates.io/crates/multitude) crate) |
 | [`multitude::Box<T>`](https://docs.rs/multitude/latest/multitude/struct.Box.html) | `_arena_box` | Arena-allocated, unique ownership (requires `arena` flag) |
 | [`multitude::Rc<T>`](https://docs.rs/multitude/latest/multitude/struct.Rc.html) | `_arena_rc` | Arena-allocated, shared, single-threaded (requires `arena` flag) |
