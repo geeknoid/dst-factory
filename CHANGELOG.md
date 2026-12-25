@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1 - 2026-12-24
+
+- Established `Arc`/`Rc` ownership before freeing the source `Box` in `into_arc`/`into_rc` so destination values are dropped if a custom allocator panics in `deallocate`
+- Hardened destructurer iterator `Drop` to drop remaining elements via a local guard if an element's `Drop::drop` panics, without shadowing user tail types
+- Included explicit `#[repr(align(N))]` (including trailing commas) in `dyn Trait` layout overflow checks
+- Preserved raw identifiers (such as `r#type`) as custom `Box` factory names
+- Enforced 100% `cargo-gamma` mutation score in CI and switched release publishing to `cargo publish --workspace --locked`
+
 ## 0.9.0 - 2026-12-24
 
 - Added `core::alloc::Allocator` support for `Box<T, A>` (`*_in` factories, allocator-generic `destructure`/`*Iter`, `Clone`, and `into_arc`/`into_rc`)

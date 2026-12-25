@@ -5,7 +5,10 @@ use quote::{ToTokens, format_ident, quote};
 use syn::token::Comma;
 use syn::{
     Attribute, Data, DataStruct, DeriveInput, Field, Fields, Generics, Ident, Index, LitInt, Type, TypeParamBound, TypePath,
-    TypeTraitObject, parse::Result as SynResult, punctuated::Punctuated, token::Plus,
+    TypeTraitObject,
+    parse::{Parser, Result as SynResult},
+    punctuated::Punctuated,
+    token::Plus,
 };
 
 use crate::macro_args::MacroArgs;
@@ -182,7 +185,8 @@ fn parse_repr_attrs(attrs: &[Attribute]) -> (bool, usize) {
                 packed = true;
             } else if meta.path.is_ident("align")
                 && let Ok(content) = meta.input.parse::<Group>()
-                && let Ok(lit) = syn::parse2::<LitInt>(content.stream())
+                && let Ok(lits) = Punctuated::<LitInt, Comma>::parse_terminated.parse2(content.stream())
+                && let Some(lit) = lits.into_iter().next()
                 && let Ok(val) = lit.base10_parse::<usize>()
             {
                 explicit_align = explicit_align.max(val);

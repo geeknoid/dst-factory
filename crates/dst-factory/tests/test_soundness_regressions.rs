@@ -172,6 +172,22 @@ fn destructure_iterator_deallocates_even_when_element_drop_panics() {
     assert_eq!(alloc.stats.live_bytes.get(), 0);
 }
 
+// ── User tail type parameter named `RemainingGuard` must not be shadowed
+
+#[make_dst_factory]
+struct ShadowGuardDst<RemainingGuard> {
+    items: [RemainingGuard],
+}
+
+#[test]
+fn user_tail_type_named_remaining_guard_compiles_and_drops() {
+    let drops = Arc::new(AtomicUsize::new(0));
+    let boxed = ShadowGuardDst::build([DropFlag(Arc::clone(&drops)), DropFlag(Arc::clone(&drops))]);
+    let iter = ShadowGuardDst::destructure(boxed);
+    drop(iter);
+    assert_eq!(drops.load(Ordering::Relaxed), 2);
+}
+
 #[test]
 fn destructure_iterator_is_send_and_sync() {
     fn assert_send_sync<T: Send + Sync>() {}

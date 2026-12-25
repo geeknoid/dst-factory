@@ -7,6 +7,7 @@ use core::sync::atomic::{AtomicUsize, Ordering};
 use dst_factory::make_dst_factory;
 use std::alloc::Global;
 use std::rc::Rc;
+use std::sync::Arc;
 
 #[derive(Default)]
 struct AllocStats {
@@ -259,6 +260,68 @@ fn into_arc_and_into_rc_deallocate_custom_box() {
     assert_eq!(alloc.live_bytes(), 0);
     assert_eq!(rc.id, 22);
     assert_eq!(&rc.text, "to-rc");
+}
+
+#[derive(Clone)]
+struct PanicOnDeallocAllocator(TrackingAllocator);
+
+#[expect(unsafe_code, reason = "custom Allocator implementation for unwind tests")]
+// SAFETY: Delegates directly to `TrackingAllocator` and panics after freeing.
+unsafe impl Allocator for PanicOnDeallocAllocator {
+    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
+        self.0.allocate(layout)
+    }
+
+    #[expect(clippy::panic, reason = "intentionally simulates a panicking custom allocator deallocate")]
+    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
+        // SAFETY: Forwarded from the `Allocator::deallocate` contract.
+        unsafe { self.0.deallocate(ptr, layout) };
+        panic!("source deallocate boom");
+    }
+}
+
+struct TrackedDrop(Arc<AtomicUsize>);
+
+impl Drop for TrackedDrop {
+    fn drop(&mut self) {
+        let _ = self.0.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+#[make_dst_factory]
+struct UnwindTransferDst<T> {
+    header: TrackedDrop,
+    items: [T],
+}
+
+#[test]
+fn into_arc_and_into_rc_drop_destination_when_source_deallocate_panics() {
+    for to_arc in [true, false] {
+        let inner = TrackingAllocator::default();
+        let alloc = PanicOnDeallocAllocator(inner.clone());
+        let header_drops = Arc::new(AtomicUsize::new(0));
+        let tail_drops = Arc::new(AtomicUsize::new(0));
+
+        let boxed = UnwindTransferDst::<TrackedDrop>::build_in(
+            TrackedDrop(Arc::clone(&header_drops)),
+            [TrackedDrop(Arc::clone(&tail_drops)), TrackedDrop(Arc::clone(&tail_drops))],
+            alloc,
+        );
+
+        let res = std::panic::catch_unwind(core::panic::AssertUnwindSafe(move || {
+            if to_arc {
+                let _ = UnwindTransferDst::into_arc(boxed);
+            } else {
+                let _ = UnwindTransferDst::into_rc(boxed);
+            }
+        }));
+
+        assert!(res.is_err());
+        assert_eq!(header_drops.load(Ordering::Relaxed), 1);
+        assert_eq!(tail_drops.load(Ordering::Relaxed), 2);
+        assert_eq!(inner.deallocs(), 1);
+        assert_eq!(inner.live_bytes(), 0);
+    }
 }
 
 // ── iterator panic cleanup with custom allocator ────────────────────

@@ -1,7 +1,7 @@
 version: 4
 tool: cargo-gamma 0.9.0
 context:
-  repo_sha: 4264f14417429cdeb445f1482179cddad0579f9b
+  repo_sha: f38b9801682f2f1e9745e8a74c48d0bfb32bd81b
   generated_on: 2026-12-25
 files:
 - path: crates/dst-factory-impl/src/arena.rs
@@ -103,14 +103,14 @@ files:
     killer: 1
   - id: 110bc01129dc
     killer: 1
+  - id: 1e4daf034b05
+    killer: 2
   - id: 21fba0ba2859
     killer: 1
   - id: 38c7932a2d5c
     killer: 2
   - id: 40ba813774e3
     killer: 1
-  - id: 446bdb306dde
-    killer: 0
   - id: 57b9fe859de2
     killer: 1
   - id: 64f28a480867
@@ -120,8 +120,6 @@ files:
   - id: 67b2d10b7830
     killer: 2
   - id: 76ea6f93654f
-    killer: 2
-  - id: 7d96d0545aba
     killer: 2
   - id: 7fe81272881e
     killer: 1
@@ -149,6 +147,8 @@ files:
     killer: 1
   - id: cfbfd727def6
     killer: 1
+  - id: d6a124249fed
+    killer: 0
   - id: d6b45b553146
     killer: 1
   - id: e2b4c6ddeefc
@@ -364,9 +364,13 @@ files:
     killer: 1
   - id: b76834127d6a
     killer: 2
+  - id: bbb9eb5ec8a0
+    killer: 1
   - id: bc809b4a6a05
     killer: 2
   - id: bfbebc9d7371
+    killer: 1
+  - id: c4c89c7480c3
     killer: 1
   - id: c86cd340e5ff
     killer: 2
@@ -374,6 +378,8 @@ files:
     killer: 5
   - id: cee05e605c5f
     killer: 2
+  - id: d2ee35548c3d
+    killer: 1
   - id: dabf8fc7d6f3
     killer: 3
   - id: e6f9944e71b4
@@ -963,8 +969,6 @@ files:
     killer: 2
   - id: 00b21ff08d97
     killer: 0
-  - id: 02677fa39fa8
-    killer: 4
   - id: 056048fed24b
     killer: 3
   - id: 12d66a4ea7aa
@@ -985,6 +989,8 @@ files:
     killer: 3
   - id: 2585d40e943a
     killer: 6
+  - id: 2622a5173a93
+    killer: 3
   - id: 28611564340a
     killer: 0
   - id: 2b613d6cb7df
@@ -1031,8 +1037,6 @@ files:
     killer: 6
   - id: 5a8d73b6bc10
     killer: 2
-  - id: 5aedd364ac42
-    killer: 3
   - id: 65dbc718f683
     killer: 2
   - id: 66459d7710b2
@@ -1073,6 +1077,8 @@ files:
     killer: 0
   - id: 848493279aae
     killer: 4
+  - id: 84cac7c38130
+    killer: 4
   - id: 85c82382d7ff
     killer: 3
   - id: 8d55085f9869
@@ -1097,14 +1103,12 @@ files:
     killer: 6
   - id: a0b82f24f6ae
     killer: 3
-  - id: a29683467747
-    killer: 3
   - id: a39ef31d6a03
     killer: 6
   - id: a42023b98197
     killer: 2
-  - id: a8c67198b145
-    killer: 4
+  - id: a4ec3e4eee51
+    killer: 3
   - id: a930cec7743f
     killer: 0
   - id: abf9975d2d0a
@@ -1135,6 +1139,8 @@ files:
     killer: 4
   - id: c095dcf5db41
     killer: 1
+  - id: c4942e931a11
+    killer: 4
   - id: c68cccd56dc5
     killer: 0
   - id: c983a8639b9c
@@ -1317,17 +1323,17 @@ generalized:
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 35
+      hits: 43
       misses: 8
-      measuredMs: 878
-      samples: 43
+      measuredMs: 1086
+      samples: 51
       order: 3
     - candidate: 19
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 5
-      measuredMs: 194
-      samples: 15
+      measuredMs: 216
+      samples: 17
       order: 8
     - candidate: 0
       seeds: 1
@@ -1341,10 +1347,10 @@ generalized:
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 42
+      hits: 52
       misses: 11
-      measuredMs: 938
-      samples: 53
+      measuredMs: 1114
+      samples: 63
       order: 10
     - candidate: 0
       seeds: 1
@@ -1358,10 +1364,10 @@ generalized:
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 38
+      hits: 48
       misses: 14
-      measuredMs: 1005
-      samples: 52
+      measuredMs: 1176
+      samples: 62
       order: 16
     - candidate: 0
       seeds: 1
@@ -1375,10 +1381,10 @@ generalized:
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 17
-      measuredMs: 340
-      samples: 27
+      measuredMs: 360
+      samples: 29
       order: 22
     - candidate: 0
       seeds: 1
@@ -1389,10 +1395,10 @@ generalized:
       order: 62
     - candidate: 16
       seeds: 1
-      hits: 4
+      hits: 8
       misses: 0
-      measuredMs: 48
-      samples: 4
+      measuredMs: 107
+      samples: 8
       order: 133
   - file: crates/dst-factory-impl/src/arena.rs
     item: ArenaPtrKind::send_sync_where
@@ -1406,10 +1412,10 @@ generalized:
       order: 29
     - candidate: 18
       seeds: 1
-      hits: 6
+      hits: 12
       misses: 0
-      measuredMs: 70
-      samples: 6
+      measuredMs: 138
+      samples: 12
       order: 129
   - file: crates/dst-factory-impl/src/arena.rs
     item: factory_for_iter_arg_ap
@@ -1423,17 +1429,17 @@ generalized:
       order: 32
     - candidate: 16
       seeds: 1
-      hits: 19
+      hits: 23
       misses: 7
-      measuredMs: 382
-      samples: 26
+      measuredMs: 433
+      samples: 30
       order: 37
     - candidate: 17
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 76
-      samples: 2
+      measuredMs: 102
+      samples: 4
       order: 123
   - file: crates/dst-factory-impl/src/arena.rs
     item: factory_for_slice_arg_ap
@@ -1447,17 +1453,17 @@ generalized:
       order: 42
     - candidate: 16
       seeds: 1
-      hits: 33
+      hits: 45
       misses: 13
-      measuredMs: 658
-      samples: 46
+      measuredMs: 814
+      samples: 58
       order: 96
     - candidate: 17
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 78
-      samples: 2
+      measuredMs: 101
+      samples: 4
       order: 125
   - file: crates/dst-factory-impl/src/arena.rs
     item: factory_for_trait_arg_ap
@@ -1471,34 +1477,34 @@ generalized:
       order: 33
     - candidate: 19
       seeds: 1
-      hits: 20
+      hits: 26
       misses: 0
-      measuredMs: 245
-      samples: 20
+      measuredMs: 363
+      samples: 26
       order: 91
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: destructurer_iterator_drop_impl
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 32
-      misses: 9
-      measuredMs: 673
-      samples: 41
+      hits: 38
+      misses: 10
+      measuredMs: 785
+      samples: 48
       order: 10
     - candidate: 16
       seeds: 1
-      hits: 10
-      misses: 9
-      measuredMs: 381
-      samples: 19
+      hits: 12
+      misses: 11
+      measuredMs: 455
+      samples: 23
       order: 13
     - candidate: 15
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 49
-      samples: 2
+      measuredMs: 72
+      samples: 4
       order: 128
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: destructurer_iterator_type
@@ -1512,44 +1518,44 @@ generalized:
       order: 23
     - candidate: 16
       seeds: 1
-      hits: 73
+      hits: 93
       misses: 13
-      measuredMs: 1349
-      samples: 86
+      measuredMs: 1659
+      samples: 106
       order: 80
     - candidate: 17
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 24
-      samples: 2
+      measuredMs: 53
+      samples: 4
       order: 125
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: destructurer_with_iter
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 28
+      hits: 34
       misses: 7
-      measuredMs: 704
-      samples: 35
+      measuredMs: 806
+      samples: 41
       order: 17
     - candidate: 17
       seeds: 1
-      hits: 6
+      hits: 8
       misses: 0
-      measuredMs: 159
-      samples: 6
+      measuredMs: 197
+      samples: 8
       order: 97
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: gen_clone
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 17
+      hits: 21
       misses: 4
-      measuredMs: 283
-      samples: 21
+      measuredMs: 331
+      samples: 25
       order: 6
     - candidate: 0
       seeds: 1
@@ -1563,10 +1569,10 @@ generalized:
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 47
+      hits: 55
       misses: 24
-      measuredMs: 1025
-      samples: 71
+      measuredMs: 1136
+      samples: 79
       order: 28
     - candidate: 0
       seeds: 1
@@ -1577,10 +1583,10 @@ generalized:
       order: 33
     - candidate: 17
       seeds: 1
-      hits: 5
+      hits: 9
       misses: 0
-      measuredMs: 65
-      samples: 5
+      measuredMs: 113
+      samples: 9
       order: 123
   - file: crates/dst-factory-impl/src/expand.rs
     item: build_clone_tokens
@@ -1594,41 +1600,41 @@ generalized:
       order: 58
     - candidate: 14
       seeds: 1
-      hits: 0
+      hits: 4
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 70
+      samples: 4
       order: 159
   - file: crates/dst-factory-impl/src/expand.rs
     item: collect_factories
     candidates:
     - candidate: 9
       seeds: 1
-      hits: 9
+      hits: 11
       misses: 62
-      measuredMs: 930
-      samples: 71
+      measuredMs: 961
+      samples: 73
       order: 2
     - candidate: 16
       seeds: 1
-      hits: 141
+      hits: 175
       misses: 61
-      measuredMs: 2780
-      samples: 202
+      measuredMs: 3212
+      samples: 236
       order: 4
     - candidate: 18
       seeds: 1
-      hits: 42
+      hits: 52
       misses: 46
-      measuredMs: 1126
-      samples: 88
+      measuredMs: 1252
+      samples: 98
       order: 24
     - candidate: 19
       seeds: 1
-      hits: 35
+      hits: 45
       misses: 44
-      measuredMs: 948
-      samples: 79
+      measuredMs: 1071
+      samples: 89
       order: 31
     - candidate: 0
       seeds: 1
@@ -1639,10 +1645,10 @@ generalized:
       order: 35
     - candidate: 10
       seeds: 1
-      hits: 12
+      hits: 16
       misses: 21
-      measuredMs: 439
-      samples: 33
+      measuredMs: 493
+      samples: 37
       order: 106
   - file: crates/dst-factory-impl/src/expand.rs
     item: make_dst_factory_impl
@@ -1656,48 +1662,48 @@ generalized:
       order: 40
     - candidate: 16
       seeds: 1
-      hits: 51
+      hits: 65
       misses: 13
-      measuredMs: 1106
-      samples: 64
+      measuredMs: 1330
+      samples: 78
       order: 48
     - candidate: 14
       seeds: 1
-      hits: 4
+      hits: 18
       misses: 0
-      measuredMs: 107
-      samples: 4
+      measuredMs: 428
+      samples: 18
       order: 144
     - candidate: 12
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 30
+      samples: 2
       order: 150
     - candidate: 9
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 75
+      samples: 2
       order: 152
   - file: crates/dst-factory-impl/src/factory.rs
     item: PtrKind::new_arc
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 28
-      measuredMs: 765
-      samples: 38
+      measuredMs: 800
+      samples: 40
       order: 2
     - candidate: 10
       seeds: 1
-      hits: 28
+      hits: 34
       misses: 25
-      measuredMs: 668
-      samples: 53
+      measuredMs: 736
+      samples: 59
       order: 6
     - candidate: 0
       seeds: 1
@@ -1708,27 +1714,27 @@ generalized:
       order: 144
     - candidate: 16
       seeds: 1
-      hits: 12
+      hits: 18
       misses: 6
-      measuredMs: 249
-      samples: 18
+      measuredMs: 376
+      samples: 24
       order: 315
   - file: crates/dst-factory-impl/src/factory.rs
     item: PtrKind::new_box
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 19
-      measuredMs: 525
-      samples: 29
+      measuredMs: 561
+      samples: 31
       order: 24
     - candidate: 9
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 18
-      measuredMs: 329
-      samples: 28
+      measuredMs: 353
+      samples: 30
       order: 26
     - candidate: 0
       seeds: 1
@@ -1739,27 +1745,27 @@ generalized:
       order: 119
     - candidate: 16
       seeds: 1
-      hits: 4
+      hits: 8
       misses: 0
-      measuredMs: 50
-      samples: 4
+      measuredMs: 105
+      samples: 8
       order: 367
   - file: crates/dst-factory-impl/src/factory.rs
     item: PtrKind::new_rc
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 28
-      measuredMs: 622
-      samples: 38
+      measuredMs: 647
+      samples: 40
       order: 4
     - candidate: 10
       seeds: 1
-      hits: 28
+      hits: 34
       misses: 25
-      measuredMs: 683
-      samples: 53
+      measuredMs: 752
+      samples: 59
       order: 8
     - candidate: 0
       seeds: 1
@@ -1770,10 +1776,10 @@ generalized:
       order: 145
     - candidate: 16
       seeds: 1
-      hits: 12
+      hits: 18
       misses: 6
-      measuredMs: 244
-      samples: 18
+      measuredMs: 330
+      samples: 24
       order: 307
   - file: crates/dst-factory-impl/src/factory.rs
     item: factory_for_iter_arg
@@ -1787,10 +1793,10 @@ generalized:
       order: 76
     - candidate: 16
       seeds: 1
-      hits: 24
+      hits: 30
       misses: 20
-      measuredMs: 579
-      samples: 44
+      measuredMs: 705
+      samples: 50
       order: 78
     - candidate: 0
       seeds: 1
@@ -1804,10 +1810,10 @@ generalized:
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 40
+      hits: 46
       misses: 13
-      measuredMs: 813
-      samples: 53
+      measuredMs: 885
+      samples: 59
       order: 49
     - candidate: 0
       seeds: 1
@@ -1821,10 +1827,10 @@ generalized:
     candidates:
     - candidate: 18
       seeds: 1
-      hits: 40
+      hits: 46
       misses: 14
-      measuredMs: 680
-      samples: 54
+      measuredMs: 742
+      samples: 60
       order: 56
     - candidate: 0
       seeds: 1
@@ -1845,20 +1851,20 @@ generalized:
       order: 69
     - candidate: 19
       seeds: 1
-      hits: 6
+      hits: 12
       misses: 0
-      measuredMs: 80
-      samples: 6
+      measuredMs: 137
+      samples: 12
       order: 352
   - file: crates/dst-factory-impl/src/factory.rs
     item: factory_for_zeroed_arg
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 48
+      hits: 54
       misses: 7
-      measuredMs: 682
-      samples: 55
+      measuredMs: 752
+      samples: 61
       order: 64
     - candidate: 0
       seeds: 1
@@ -1868,24 +1874,34 @@ generalized:
       samples: 2
       order: 128
   - file: crates/dst-factory-impl/src/factory.rs
+    item: factory_ident
+    candidates:
+    - candidate: 10
+      seeds: 1
+      hits: 3
+      misses: 0
+      measuredMs: 41
+      samples: 3
+      order: 414
+  - file: crates/dst-factory-impl/src/factory.rs
     item: gen_into_arc
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 0
-      measuredMs: 118
-      samples: 10
+      measuredMs: 140
+      samples: 12
       order: 44
   - file: crates/dst-factory-impl/src/factory.rs
     item: gen_into_rc
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 0
-      measuredMs: 112
-      samples: 10
+      measuredMs: 136
+      samples: 12
       order: 46
   - file: crates/dst-factory-impl/src/factory.rs
     item: iter_fill_loop_tokens
@@ -1899,17 +1915,17 @@ generalized:
       order: 38
     - candidate: 16
       seeds: 1
-      hits: 17
+      hits: 21
       misses: 6
-      measuredMs: 292
-      samples: 23
+      measuredMs: 340
+      samples: 27
       order: 192
     - candidate: 17
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 74
-      samples: 2
+      measuredMs: 95
+      samples: 4
       order: 346
   - file: crates/dst-factory-impl/src/factory.rs
     item: slice_copy_tokens
@@ -1923,17 +1939,17 @@ generalized:
       order: 37
     - candidate: 17
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 27
-      samples: 2
+      measuredMs: 45
+      samples: 4
       order: 354
     - candidate: 16
       seeds: 1
-      hits: 4
+      hits: 8
       misses: 0
-      measuredMs: 56
-      samples: 4
+      measuredMs: 101
+      samples: 8
       order: 359
   - file: crates/dst-factory-impl/src/factory.rs
     item: slice_where_clause
@@ -1947,20 +1963,20 @@ generalized:
       order: 141
     - candidate: 16
       seeds: 1
-      hits: 6
+      hits: 8
       misses: 0
-      measuredMs: 79
-      samples: 6
+      measuredMs: 104
+      samples: 8
       order: 309
   - file: crates/dst-factory-impl/src/factory.rs
     item: trait_init_tokens
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 22
+      hits: 28
       misses: 9
-      measuredMs: 445
-      samples: 31
+      measuredMs: 509
+      samples: 37
       order: 32
     - candidate: 0
       seeds: 1
@@ -1974,30 +1990,30 @@ generalized:
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 283
-      samples: 21
+      measuredMs: 328
+      samples: 25
       order: 70
   - file: crates/dst-factory-impl/src/layout.rs
     item: alloc_zeroed_in
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 249
-      samples: 21
+      measuredMs: 342
+      samples: 25
       order: 73
   - file: crates/dst-factory-impl/src/layout.rs
     item: arc_alloc_and_init
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 16
-      measuredMs: 460
-      samples: 37
+      measuredMs: 510
+      samples: 41
       order: 4
     - candidate: 0
       seeds: 1
@@ -2008,27 +2024,27 @@ generalized:
       order: 134
     - candidate: 16
       seeds: 1
-      hits: 20
+      hits: 26
       misses: 1
-      measuredMs: 313
-      samples: 21
+      measuredMs: 389
+      samples: 27
       order: 233
     - candidate: 10
       seeds: 1
-      hits: 6
+      hits: 8
       misses: 0
-      measuredMs: 65
-      samples: 6
+      measuredMs: 87
+      samples: 8
       order: 235
   - file: crates/dst-factory-impl/src/layout.rs
     item: arc_path
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 6
-      measuredMs: 664
-      samples: 38
+      measuredMs: 738
+      samples: 44
       order: 43
     - candidate: 0
       seeds: 1
@@ -2039,81 +2055,81 @@ generalized:
       order: 47
     - candidate: 16
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 25
-      samples: 2
+      measuredMs: 55
+      samples: 4
       order: 409
   - file: crates/dst-factory-impl/src/layout.rs
     item: arena_iter_guard_type
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 246
-      samples: 21
+      measuredMs: 290
+      samples: 25
       order: 67
   - file: crates/dst-factory-impl/src/layout.rs
     item: box_path
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 1
-      measuredMs: 256
-      samples: 22
+      measuredMs: 308
+      samples: 26
       order: 37
     - candidate: 16
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 267
-      samples: 21
+      measuredMs: 318
+      samples: 25
       order: 40
   - file: crates/dst-factory-impl/src/layout.rs
     item: dealloc_path
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 1
-      measuredMs: 380
-      samples: 22
+      measuredMs: 459
+      samples: 26
       order: 21
     - candidate: 16
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 316
-      samples: 21
+      measuredMs: 398
+      samples: 25
       order: 24
   - file: crates/dst-factory-impl/src/layout.rs
     item: drop_initialized_tail_loop
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 1
-      measuredMs: 257
-      samples: 22
+      measuredMs: 308
+      samples: 26
       order: 54
     - candidate: 16
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 234
-      samples: 21
+      measuredMs: 288
+      samples: 25
       order: 57
   - file: crates/dst-factory-impl/src/layout.rs
     item: global_path
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 5
-      measuredMs: 842
-      samples: 37
+      measuredMs: 961
+      samples: 43
       order: 27
     - candidate: 0
       seeds: 1
@@ -2124,40 +2140,40 @@ generalized:
       order: 183
     - candidate: 16
       seeds: 1
-      hits: 5
+      hits: 7
       misses: 0
-      measuredMs: 104
-      samples: 5
+      measuredMs: 134
+      samples: 7
       order: 292
   - file: crates/dst-factory-impl/src/layout.rs
     item: guard_in_type
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 0
-      measuredMs: 287
-      samples: 21
+      measuredMs: 336
+      samples: 25
       order: 64
   - file: crates/dst-factory-impl/src/layout.rs
     item: guard_type
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 0
-      measuredMs: 366
-      samples: 32
+      measuredMs: 487
+      samples: 38
       order: 60
   - file: crates/dst-factory-impl/src/layout.rs
     item: handle_alloc_error_tokens
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 9
-      measuredMs: 649
-      samples: 41
+      measuredMs: 728
+      samples: 47
       order: 32
     - candidate: 0
       seeds: 1
@@ -2168,20 +2184,20 @@ generalized:
       order: 125
     - candidate: 16
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 21
-      samples: 2
+      measuredMs: 100
+      samples: 4
       order: 407
   - file: crates/dst-factory-impl/src/layout.rs
     item: rc_alloc_and_init
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 18
-      measuredMs: 505
-      samples: 39
+      measuredMs: 548
+      samples: 43
       order: 2
     - candidate: 0
       seeds: 1
@@ -2192,27 +2208,27 @@ generalized:
       order: 123
     - candidate: 10
       seeds: 1
-      hits: 6
+      hits: 8
       misses: 0
-      measuredMs: 66
-      samples: 6
+      measuredMs: 87
+      samples: 8
       order: 239
     - candidate: 16
       seeds: 1
-      hits: 18
+      hits: 24
       misses: 0
-      measuredMs: 233
-      samples: 18
+      measuredMs: 309
+      samples: 24
       order: 241
   - file: crates/dst-factory-impl/src/layout.rs
     item: rc_path
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 7
-      measuredMs: 556
-      samples: 39
+      measuredMs: 630
+      samples: 45
       order: 49
     - candidate: 0
       seeds: 1
@@ -2223,20 +2239,20 @@ generalized:
       order: 76
     - candidate: 16
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 22
-      samples: 2
+      measuredMs: 47
+      samples: 4
       order: 405
   - file: crates/dst-factory-impl/src/layout.rs
     item: refcount_alloc_and_init
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 43
+      hits: 51
       misses: 9
-      measuredMs: 641
-      samples: 52
+      measuredMs: 786
+      samples: 60
       order: 15
     - candidate: 0
       seeds: 1
@@ -2247,20 +2263,20 @@ generalized:
       order: 127
     - candidate: 16
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 31
-      samples: 2
+      measuredMs: 59
+      samples: 4
       order: 411
   - file: crates/dst-factory-impl/src/layout.rs
     item: trait_layout_overflow_check
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 3
+      hits: 5
       misses: 0
-      measuredMs: 40
-      samples: 3
+      measuredMs: 63
+      samples: 5
       order: 350
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: <MacroArgs as Default>::default
@@ -2281,17 +2297,17 @@ generalized:
       order: 12
     - candidate: 16
       seeds: 1
-      hits: 145
+      hits: 173
       misses: 1
-      measuredMs: 2275
-      samples: 146
+      measuredMs: 2679
+      samples: 174
       order: 21
     - candidate: 19
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 0
-      measuredMs: 112
-      samples: 10
+      measuredMs: 135
+      samples: 12
       order: 34
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: <MacroArgs as Parse>::parse
@@ -2354,24 +2370,24 @@ generalized:
       order: 145
     - candidate: 16
       seeds: 1
-      hits: 211
+      hits: 251
       misses: 265
-      measuredMs: 6811
-      samples: 476
+      measuredMs: 7334
+      samples: 516
       order: 159
     - candidate: 10
       seeds: 1
-      hits: 47
+      hits: 67
       misses: 180
-      measuredMs: 3028
-      samples: 227
+      measuredMs: 3240
+      samples: 247
       order: 274
     - candidate: 9
       seeds: 1
-      hits: 11
+      hits: 17
       misses: 187
-      measuredMs: 2933
-      samples: 198
+      measuredMs: 2997
+      samples: 204
       order: 289
     - candidate: 11
       seeds: 1
@@ -2382,24 +2398,24 @@ generalized:
       order: 315
     - candidate: 17
       seeds: 1
-      hits: 10
+      hits: 16
       misses: 170
-      measuredMs: 2592
-      samples: 180
+      measuredMs: 2710
+      samples: 186
       order: 404
     - candidate: 12
       seeds: 1
-      hits: 16
+      hits: 54
       misses: 25
-      measuredMs: 587
-      samples: 41
+      measuredMs: 964
+      samples: 79
       order: 521
     - candidate: 13
       seeds: 1
-      hits: 27
+      hits: 101
       misses: 7
-      measuredMs: 378
-      samples: 34
+      measuredMs: 1263
+      samples: 108
       order: 529
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: consume_trailing_comma
@@ -2413,10 +2429,10 @@ generalized:
       order: 167
     - candidate: 10
       seeds: 1
-      hits: 44
+      hits: 54
       misses: 2
-      measuredMs: 807
-      samples: 46
+      measuredMs: 960
+      samples: 56
       order: 442
     - candidate: 11
       seeds: 1
@@ -2427,10 +2443,10 @@ generalized:
       order: 450
     - candidate: 12
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 24
+      samples: 2
       order: 519
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: is_reserved_keyword
@@ -2444,17 +2460,17 @@ generalized:
       order: 164
     - candidate: 9
       seeds: 1
-      hits: 17
+      hits: 21
       misses: 1
-      measuredMs: 195
-      samples: 18
+      measuredMs: 235
+      samples: 22
       order: 456
     - candidate: 10
       seeds: 1
-      hits: 8
+      hits: 10
       misses: 0
-      measuredMs: 79
-      samples: 8
+      measuredMs: 98
+      samples: 10
       order: 463
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: parse_flag
@@ -2475,24 +2491,24 @@ generalized:
       order: 186
     - candidate: 13
       seeds: 1
-      hits: 3
+      hits: 11
       misses: 3
-      measuredMs: 70
-      samples: 6
+      measuredMs: 213
+      samples: 14
       order: 588
     - candidate: 9
       seeds: 1
-      hits: 0
+      hits: 4
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 52
+      samples: 4
       order: 613
     - candidate: 12
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 18
+      samples: 2
       order: 627
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: parse_keyword_value
@@ -2534,44 +2550,44 @@ generalized:
       order: 448
     - candidate: 13
       seeds: 1
-      hits: 2
+      hits: 10
       misses: 1
-      measuredMs: 29
-      samples: 3
+      measuredMs: 120
+      samples: 11
       order: 591
     - candidate: 9
       seeds: 1
-      hits: 0
+      hits: 6
       misses: 2
-      measuredMs: 27
-      samples: 2
+      measuredMs: 88
+      samples: 8
       order: 593
     - candidate: 12
       seeds: 1
-      hits: 0
+      hits: 6
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 66
+      samples: 6
       order: 603
   - file: crates/dst-factory-impl/src/serde.rs
     item: build_de_where_predicates
     candidates:
     - candidate: 15
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 0
-      measuredMs: 403
-      samples: 32
+      measuredMs: 525
+      samples: 38
       order: 43
   - file: crates/dst-factory-impl/src/serde.rs
     item: build_shadow_struct
     candidates:
     - candidate: 18
       seeds: 1
-      hits: 73
+      hits: 91
       misses: 46
-      measuredMs: 1568
-      samples: 119
+      measuredMs: 1782
+      samples: 137
       order: 2
     - candidate: 0
       seeds: 1
@@ -2582,27 +2598,27 @@ generalized:
       order: 52
     - candidate: 15
       seeds: 1
-      hits: 12
+      hits: 18
       misses: 16
-      measuredMs: 299
-      samples: 28
+      measuredMs: 371
+      samples: 34
       order: 158
     - candidate: 16
       seeds: 1
-      hits: 7
+      hits: 11
       misses: 5
-      measuredMs: 162
-      samples: 12
+      measuredMs: 214
+      samples: 16
       order: 215
   - file: crates/dst-factory-impl/src/serde.rs
     item: build_shadow_type
     candidates:
     - candidate: 15
       seeds: 1
-      hits: 76
+      hits: 90
       misses: 29
-      measuredMs: 1330
-      samples: 105
+      measuredMs: 1545
+      samples: 119
       order: 63
     - candidate: 0
       seeds: 1
@@ -2613,17 +2629,17 @@ generalized:
       order: 72
     - candidate: 18
       seeds: 1
-      hits: 8
+      hits: 14
       misses: 1
-      measuredMs: 167
-      samples: 9
+      measuredMs: 236
+      samples: 15
       order: 267
     - candidate: 16
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 27
-      samples: 2
+      measuredMs: 51
+      samples: 4
       order: 273
   - file: crates/dst-factory-impl/src/serde.rs
     item: gen_serde
@@ -2637,17 +2653,17 @@ generalized:
       order: 6
     - candidate: 18
       seeds: 1
-      hits: 41
+      hits: 49
       misses: 53
-      measuredMs: 1148
-      samples: 94
+      measuredMs: 1271
+      samples: 102
       order: 11
     - candidate: 15
       seeds: 1
-      hits: 52
+      hits: 66
       misses: 45
-      measuredMs: 1063
-      samples: 97
+      measuredMs: 1247
+      samples: 111
       order: 28
     - candidate: 0
       seeds: 1
@@ -2658,48 +2674,48 @@ generalized:
       order: 57
     - candidate: 16
       seeds: 1
-      hits: 16
+      hits: 24
       misses: 5
-      measuredMs: 296
-      samples: 21
+      measuredMs: 417
+      samples: 29
       order: 201
     - candidate: 14
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 28
+      samples: 2
       order: 328
   - file: crates/dst-factory-impl/src/serde.rs
     item: serde_tail_spec
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 16
-      measuredMs: 663
-      samples: 37
+      measuredMs: 730
+      samples: 41
       order: 4
     - candidate: 16
       seeds: 1
-      hits: 15
+      hits: 19
       misses: 16
-      measuredMs: 533
-      samples: 31
+      measuredMs: 609
+      samples: 35
       order: 8
     - candidate: 15
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 10
-      measuredMs: 234
-      samples: 20
+      measuredMs: 263
+      samples: 22
       order: 15
     - candidate: 18
       seeds: 1
-      hits: 54
+      hits: 64
       misses: 8
-      measuredMs: 774
-      samples: 62
+      measuredMs: 950
+      samples: 72
       order: 18
     - candidate: 11
       seeds: 1
@@ -2717,20 +2733,20 @@ generalized:
       order: 110
     - candidate: 14
       seeds: 1
-      hits: 0
+      hits: 4
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 99
+      samples: 4
       order: 330
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: <FieldIdent as ToTokens>::to_tokens
     candidates:
     - candidate: 10
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 0
-      measuredMs: 195
-      samples: 10
+      measuredMs: 252
+      samples: 12
       order: 104
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: StructInfo<'a>::new
@@ -2744,10 +2760,10 @@ generalized:
       order: 40
     - candidate: 16
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 26
-      measuredMs: 581
-      samples: 36
+      measuredMs: 609
+      samples: 38
       order: 100
     - candidate: 11
       seeds: 1
@@ -2758,41 +2774,41 @@ generalized:
       order: 252
     - candidate: 17
       seeds: 1
-      hits: 19
+      hits: 23
       misses: 20
-      measuredMs: 577
-      samples: 39
+      measuredMs: 647
+      samples: 43
       order: 259
     - candidate: 19
       seeds: 1
-      hits: 6
+      hits: 10
       misses: 7
-      measuredMs: 176
-      samples: 13
+      measuredMs: 228
+      samples: 17
       order: 686
     - candidate: 10
       seeds: 1
-      hits: 6
+      hits: 12
       misses: 4
-      measuredMs: 139
-      samples: 10
+      measuredMs: 217
+      samples: 16
       order: 841
     - candidate: 14
       seeds: 1
-      hits: 0
+      hits: 8
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 117
+      samples: 8
       order: 963
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: StructInfo<'a>::process_fields
     candidates:
     - candidate: 17
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 54
-      measuredMs: 1168
-      samples: 75
+      measuredMs: 1233
+      samples: 79
       order: 3
     - candidate: 11
       seeds: 1
@@ -2803,10 +2819,10 @@ generalized:
       order: 5
     - candidate: 9
       seeds: 1
-      hits: 14
+      hits: 24
       misses: 44
-      measuredMs: 818
-      samples: 58
+      measuredMs: 988
+      samples: 68
       order: 8
     - candidate: 0
       seeds: 1
@@ -2817,55 +2833,55 @@ generalized:
       order: 14
     - candidate: 18
       seeds: 1
-      hits: 24
+      hits: 26
       misses: 32
-      measuredMs: 639
-      samples: 56
+      measuredMs: 659
+      samples: 58
       order: 24
     - candidate: 10
       seeds: 1
-      hits: 20
+      hits: 24
       misses: 30
-      measuredMs: 656
-      samples: 50
+      measuredMs: 704
+      samples: 54
       order: 29
     - candidate: 16
       seeds: 1
-      hits: 18
+      hits: 26
       misses: 26
-      measuredMs: 723
-      samples: 44
+      measuredMs: 824
+      samples: 52
       order: 463
     - candidate: 19
       seeds: 1
-      hits: 4
+      hits: 8
       misses: 12
-      measuredMs: 178
-      samples: 16
+      measuredMs: 222
+      samples: 20
       order: 688
     - candidate: 14
       seeds: 1
-      hits: 0
+      hits: 12
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 138
+      samples: 12
       order: 965
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: allocator_generic_ident
     candidates:
     - candidate: 9
       seeds: 1
-      hits: 217
+      hits: 261
       misses: 9
-      measuredMs: 2909
-      samples: 226
+      measuredMs: 3539
+      samples: 270
       order: 108
     - candidate: 16
       seeds: 1
-      hits: 65
+      hits: 77
       misses: 34
-      measuredMs: 1723
-      samples: 99
+      measuredMs: 1860
+      samples: 111
       order: 115
     - candidate: 0
       seeds: 1
@@ -2886,20 +2902,20 @@ generalized:
       order: 101
     - candidate: 9
       seeds: 1
-      hits: 72
+      hits: 76
       misses: 13
-      measuredMs: 892
-      samples: 85
+      measuredMs: 941
+      samples: 89
       order: 153
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: arena_param_ident
     candidates:
     - candidate: 9
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 169
-      samples: 9
+      measuredMs: 221
+      samples: 13
       order: 594
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: header_field_writes
@@ -2913,68 +2929,68 @@ generalized:
       order: 89
     - candidate: 16
       seeds: 1
-      hits: 22
+      hits: 28
       misses: 13
-      measuredMs: 451
-      samples: 35
+      measuredMs: 524
+      samples: 41
       order: 151
     - candidate: 10
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 26
-      samples: 2
+      measuredMs: 50
+      samples: 4
       order: 839
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: header_params
     candidates:
     - candidate: 10
       seeds: 1
-      hits: 10
+      hits: 12
       misses: 0
-      measuredMs: 102
-      samples: 10
+      measuredMs: 124
+      samples: 12
       order: 137
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: parse_repr_attrs
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 10
-      misses: 32
-      measuredMs: 530
-      samples: 42
+      hits: 16
+      misses: 37
+      measuredMs: 671
+      samples: 53
       order: 697
     - candidate: 17
       seeds: 1
-      hits: 46
-      misses: 16
-      measuredMs: 862
-      samples: 62
+      hits: 72
+      misses: 17
+      measuredMs: 1328
+      samples: 89
       order: 702
     - candidate: 19
       seeds: 1
-      hits: 31
-      misses: 3
-      measuredMs: 412
-      samples: 34
+      hits: 53
+      misses: 4
+      measuredMs: 759
+      samples: 57
       order: 727
     - candidate: 10
       seeds: 1
-      hits: 2
-      misses: 0
-      measuredMs: 29
-      samples: 2
+      hits: 4
+      misses: 1
+      measuredMs: 62
+      samples: 5
       order: 853
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: parse_trait_object
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 70
+      hits: 84
       misses: 6
-      measuredMs: 1082
-      samples: 76
+      measuredMs: 1253
+      samples: 90
       order: 69
     - candidate: 11
       seeds: 1
@@ -2992,57 +3008,57 @@ generalized:
       order: 98
     - candidate: 14
       seeds: 1
-      hits: 1
+      hits: 5
       misses: 0
-      measuredMs: 14
-      samples: 1
+      measuredMs: 62
+      samples: 5
       order: 960
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: unique_param_ident
     candidates:
     - candidate: 9
       seeds: 1
-      hits: 73
+      hits: 99
       misses: 1
-      measuredMs: 960
-      samples: 74
+      measuredMs: 1262
+      samples: 100
       order: 480
   - file: crates/dst-factory-impl/src/traits.rs
     item: header_bounds
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 6
+      hits: 8
       misses: 0
-      measuredMs: 164
-      samples: 6
+      measuredMs: 208
+      samples: 8
       order: 42
   - file: crates/dst-factory-impl/src/traits.rs
     item: merged_where_clause
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 9
-      measuredMs: 1171
-      samples: 41
+      measuredMs: 1274
+      samples: 47
       order: 2
     - candidate: 18
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 46
-      samples: 2
+      measuredMs: 93
+      samples: 4
       order: 56
   - file: crates/dst-factory-impl/src/traits.rs
     item: tail_bound
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 21
+      hits: 25
       misses: 5
-      measuredMs: 373
-      samples: 26
+      measuredMs: 417
+      samples: 30
       order: 8
     - candidate: 0
       seeds: 1
@@ -3053,27 +3069,27 @@ generalized:
       order: 26
     - candidate: 16
       seeds: 1
-      hits: 6
+      hits: 8
       misses: 0
-      measuredMs: 131
-      samples: 6
+      measuredMs: 154
+      samples: 8
       order: 40
   - file: crates/dst-factory-impl/src/traits.rs
     item: trait_where_clause
     candidates:
     - candidate: 19
       seeds: 1
-      hits: 32
+      hits: 38
       misses: 7
-      measuredMs: 591
-      samples: 39
+      measuredMs: 669
+      samples: 45
       order: 14
     - candidate: 16
       seeds: 1
-      hits: 13
+      hits: 17
       misses: 0
-      measuredMs: 190
-      samples: 13
+      measuredMs: 239
+      samples: 17
       order: 36
   binaries:
   - file: crates/dst-factory-impl/src/arena.rs
@@ -3128,10 +3144,10 @@ generalized:
     candidates:
     - candidate: 2
       seeds: 1
-      hits: 0
+      hits: 3
       misses: 1
-      measuredMs: 17
-      samples: 1
+      measuredMs: 95
+      samples: 4
       order: 2
     - candidate: 0
       seeds: 1

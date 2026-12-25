@@ -185,27 +185,6 @@ fn destructurer_iterator_drop_impl(
                     }
                 }
 
-                struct RemainingGuard<'a, T> {
-                    ptr: *mut T,
-                    index: &'a mut usize,
-                    len: usize,
-                }
-
-                impl<T> ::core::ops::Drop for RemainingGuard<'_, T> {
-                    #[allow(
-                        clippy::zst_offset,
-                        reason = "tail element type may be zero-sized in generic or ZST DST structs"
-                    )]
-                    fn drop(&mut self) {
-                        let ptr = self.ptr;
-                        while *self.index < self.len {
-                            let idx = *self.index;
-                            *self.index += 1;
-                            #drop_elem
-                        }
-                    }
-                }
-
                 let _dealloc = DeallocGuard {
                     free_ptr: self.free_ptr,
                     layout: self.layout,
@@ -213,6 +192,27 @@ fn destructurer_iterator_drop_impl(
                 };
 
                 if ::core::mem::needs_drop::<#tail_type>() {
+                    struct RemainingGuard<'a, T> {
+                        ptr: *mut T,
+                        index: &'a mut usize,
+                        len: usize,
+                    }
+
+                    impl<T> ::core::ops::Drop for RemainingGuard<'_, T> {
+                        #[allow(
+                            clippy::zst_offset,
+                            reason = "tail element type may be zero-sized in generic or ZST DST structs"
+                        )]
+                        fn drop(&mut self) {
+                            let ptr = self.ptr;
+                            while *self.index < self.len {
+                                let idx = *self.index;
+                                *self.index += 1;
+                                #drop_elem
+                            }
+                        }
+                    }
+
                     let guard = RemainingGuard {
                         ptr: self.ptr,
                         index: &mut self.index,

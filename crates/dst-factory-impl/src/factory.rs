@@ -235,7 +235,7 @@ pub(crate) fn factory_for_slice_arg(macro_args: &MacroArgs, struct_info: &Struct
     );
 
     if ptr.name_suffix.is_empty() {
-        let factory_in_name = format_ident!("{factory_name}_in");
+        let factory_in_name = format_ident!("{}_in", factory_name);
         let factory_in_doc = format!(
             "Creates an instance of `Box<{struct_name}, A>` from a slice in the provided allocator.\n\n\
              # Panics\n\n\
@@ -301,6 +301,15 @@ pub(crate) fn factory_for_slice_arg(macro_args: &MacroArgs, struct_info: &Struct
     }
 }
 
+/// Preserves raw identifiers (such as `r#type`) when `suffix` is empty.
+fn factory_ident(base: &Ident, suffix: &str) -> Ident {
+    if suffix.is_empty() {
+        base.clone()
+    } else {
+        format_ident!("{}{}", base, suffix)
+    }
+}
+
 pub(crate) fn factory_for_iter_arg(macro_args: &MacroArgs, struct_info: &StructInfo, tail_type: &Type, ptr: &PtrKind) -> TokenStream {
     let ptr_path = &ptr.ptr_path;
     let data_ptr_ident = &ptr.data_ptr_ident;
@@ -309,7 +318,7 @@ pub(crate) fn factory_for_iter_arg(macro_args: &MacroArgs, struct_info: &StructI
     let header_params = header_params(struct_info);
 
     let visibility = &macro_args.visibility;
-    let factory_name = format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix);
+    let factory_name = factory_ident(&macro_args.base_factory_name, ptr.name_suffix);
     let iter_generic_param = &macro_args.generic_name;
     let tail_param = &struct_info.tail_param_ident;
     let tail_field = &struct_info.tail_field_ident;
@@ -375,7 +384,7 @@ pub(crate) fn factory_for_str_arg(macro_args: &MacroArgs, struct_info: &StructIn
     let header_params = header_params(struct_info);
     let header_param_idents = &struct_info.header_param_idents;
 
-    let factory_name = format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix);
+    let factory_name = factory_ident(&macro_args.base_factory_name, ptr.name_suffix);
     let visibility = &macro_args.visibility;
     let struct_name = &struct_info.struct_name;
     let tail_param = &struct_info.tail_param_ident;
@@ -407,8 +416,8 @@ pub(crate) fn factory_for_str_arg(macro_args: &MacroArgs, struct_info: &StructIn
     );
 
     if ptr.name_suffix.is_empty() {
-        let factory_in_name = format_ident!("{factory_name}_in");
-        let inner_name = format_ident!("__dst_factory_{factory_in_name}_str");
+        let factory_in_name = format_ident!("{}_in", factory_name);
+        let inner_name = format_ident!("__dst_factory_{}_str", factory_in_name);
         let factory_in_doc = format!(
             "Creates an instance of `Box<{struct_name}, A>` in the provided allocator.\n\n# Panics\n\n\
              Panics if the resulting layout exceeds `isize::MAX` or if allocation fails in `no_std` mode."
@@ -448,7 +457,7 @@ pub(crate) fn factory_for_str_arg(macro_args: &MacroArgs, struct_info: &StructIn
         };
     }
 
-    let inner_name = format_ident!("__dst_factory_{factory_name}_str");
+    let inner_name = format_ident!("__dst_factory_{}_str", factory_name);
     let alloc_tokens = &ptr.alloc_tokens;
     let from_raw = &ptr.from_raw;
 
@@ -480,7 +489,7 @@ pub(crate) fn factory_for_trait_arg(
     let header_params = header_params(struct_info);
     let full_bounds = &trait_info.full_bounds;
 
-    let factory_name = format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix);
+    let factory_name = factory_ident(&macro_args.base_factory_name, ptr.name_suffix);
     let trait_generic = &macro_args.generic_name;
     let visibility = &macro_args.visibility;
     let struct_name = &struct_info.struct_name;
@@ -498,7 +507,7 @@ pub(crate) fn factory_for_trait_arg(
     );
 
     if ptr.name_suffix.is_empty() {
-        let factory_in_name = format_ident!("{factory_name}_in");
+        let factory_in_name = format_ident!("{}_in", factory_name);
         let factory_in_doc = format!(
             "Builds an instance of `Box<{struct_name}, A>` in the provided allocator.\n\n\
              # Panics\n\n\
@@ -608,7 +617,7 @@ pub(crate) fn factory_for_zeroed_arg(
     );
 
     if ptr.name_suffix.is_empty() {
-        let factory_in_name = format_ident!("{factory_name}_in");
+        let factory_in_name = format_ident!("{}_in", factory_name);
         let factory_in_doc = format!(
             "Creates an instance of `Box<{struct_name}, A>` with a zero-initialized tail of the given length in the provided allocator.\n\n\
              # Panics\n\n\
@@ -782,7 +791,7 @@ fn factory_for_iter_arg_box(
     let struct_name = &struct_info.struct_name;
     let tail_args_tuple_idx = Index::from(struct_info.header_fields.len());
 
-    let factory_in_name = format_ident!("{factory_name}_in");
+    let factory_in_name = format_ident!("{}_in", factory_name);
     let factory_in_doc = format!(
         "Creates an instance of `Box<{struct_name}, A>` in the provided allocator. \
          Prefer `_from_slice_in` for vectors or arrays instead for better performance.\n\n\

@@ -272,11 +272,25 @@ fn custom_names_and_tuple_struct() {
         quote! {},
         quote! {
             #[allow(dead_code)]
-            #[repr(C, align(64))]
+            #[repr(C, align(64,))]
             struct AlignedTuple(u8, dyn MyTrait);
         },
     );
     assert_contains_all(&aligned_tuple, &["Layout :: from_size_align (0 , 64usize)"]);
+
+    // Verify raw identifier factory names preserve `r#` on bare Box factories
+    // while forming valid suffixed identifiers for `_in`, `_arc`, and `_rc`.
+    let raw_slice = expand_str(quote! { r#type }, quote! { struct RawSlice { data: [u8] } });
+    assert_contains_all(
+        &raw_slice,
+        &["fn r#type <", "fn type_in <", "fn type_arc <", "fn type_rc <", "fn type_from_slice"],
+    );
+
+    let raw_str = expand_str(quote! { r#type }, quote! { struct RawStr { text: str } });
+    assert_contains_all(&raw_str, &["fn r#type (", "fn type_in <", "fn type_arc (", "fn type_rc ("]);
+
+    let raw_trait = expand_str(quote! { r#type }, quote! { struct RawTrait { inner: dyn MyTrait } });
+    assert_contains_all(&raw_trait, &["fn r#type <", "fn type_in <", "fn type_arc <", "fn type_rc <"]);
 }
 
 #[test]
