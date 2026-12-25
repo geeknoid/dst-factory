@@ -86,7 +86,6 @@ impl<'a> StructInfo<'a> {
         let header_fields: Vec<_> = fields.iter().take(fields.len() - 1).collect();
 
         let tail_kind = match &tail_field.ty {
-            Type::Path(type_path) if type_path.path.is_ident("str") => TailKind::Str,
             Type::Path(TypePath { path, .. }) if path.segments.last().is_some_and(|s| s.ident == "str") => TailKind::Str,
             Type::Slice(type_slice) => TailKind::Slice(type_slice.elem.clone()),
             Type::TraitObject(type_trait_object) => TailKind::TraitObject(parse_trait_object(type_trait_object)?),

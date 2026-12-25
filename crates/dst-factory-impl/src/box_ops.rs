@@ -364,8 +364,11 @@ fn gen_direct_slice_clone_body(macro_args: &MacroArgs, struct_info: &StructInfo,
     let layout_tokens = slice_or_str_layout_for(elem_type, &target_ty);
     let tail_ident = &struct_info.tail_field_ident;
 
-    let cloned_header_idents: Vec<Ident> = (0..struct_info.header_field_idents.len())
-        .map(|i| format_ident!("__cloned_hdr_{i}"))
+    let cloned_header_idents: Vec<Ident> = struct_info
+        .header_field_idents
+        .iter()
+        .enumerate()
+        .map(|(i, _)| format_ident!("__cloned_hdr_{i}"))
         .collect();
     let clone_headers: Vec<TokenStream> = struct_info
         .header_field_idents

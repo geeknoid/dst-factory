@@ -209,11 +209,7 @@ pub(crate) fn factory_for_slice_arg(macro_args: &MacroArgs, struct_info: &Struct
     let header_field_writes = header_field_writes(struct_info);
     let header_params = header_params(struct_info);
 
-    let factory_name = if ptr.name_suffix.is_empty() {
-        format_ident!("{}_from_slice", &macro_args.base_factory_name)
-    } else {
-        format_ident!("{}{}_from_slice", &macro_args.base_factory_name, ptr.name_suffix)
-    };
+    let factory_name = format_ident!("{}{}_from_slice", &macro_args.base_factory_name, ptr.name_suffix);
     let visibility = &macro_args.visibility;
     let tail_param = &struct_info.tail_param_ident;
     let tail_field = &struct_info.tail_field_ident;
@@ -313,11 +309,7 @@ pub(crate) fn factory_for_iter_arg(macro_args: &MacroArgs, struct_info: &StructI
     let header_params = header_params(struct_info);
 
     let visibility = &macro_args.visibility;
-    let factory_name = if ptr.name_suffix.is_empty() {
-        macro_args.base_factory_name.clone()
-    } else {
-        format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix)
-    };
+    let factory_name = format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix);
     let iter_generic_param = &macro_args.generic_name;
     let tail_param = &struct_info.tail_param_ident;
     let tail_field = &struct_info.tail_field_ident;
@@ -383,11 +375,7 @@ pub(crate) fn factory_for_str_arg(macro_args: &MacroArgs, struct_info: &StructIn
     let header_params = header_params(struct_info);
     let header_param_idents = &struct_info.header_param_idents;
 
-    let factory_name = if ptr.name_suffix.is_empty() {
-        macro_args.base_factory_name.clone()
-    } else {
-        format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix)
-    };
+    let factory_name = format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix);
     let visibility = &macro_args.visibility;
     let struct_name = &struct_info.struct_name;
     let tail_param = &struct_info.tail_param_ident;
@@ -492,11 +480,7 @@ pub(crate) fn factory_for_trait_arg(
     let header_params = header_params(struct_info);
     let full_bounds = &trait_info.full_bounds;
 
-    let factory_name = if ptr.name_suffix.is_empty() {
-        macro_args.base_factory_name.clone()
-    } else {
-        format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix)
-    };
+    let factory_name = format_ident!("{}{}", &macro_args.base_factory_name, ptr.name_suffix);
     let trait_generic = &macro_args.generic_name;
     let visibility = &macro_args.visibility;
     let struct_name = &struct_info.struct_name;
@@ -602,11 +586,7 @@ pub(crate) fn factory_for_zeroed_arg(
     let header_field_writes = header_field_writes(struct_info);
     let header_params = header_params(struct_info);
 
-    let factory_name = if ptr.name_suffix.is_empty() {
-        format_ident!("{}_zeroed", &macro_args.base_factory_name)
-    } else {
-        format_ident!("{}{}_zeroed", &macro_args.base_factory_name, ptr.name_suffix)
-    };
+    let factory_name = format_ident!("{}{}_zeroed", &macro_args.base_factory_name, ptr.name_suffix);
     let visibility = &macro_args.visibility;
     let tail_param = &struct_info.tail_param_ident;
     let struct_name = &struct_info.struct_name;

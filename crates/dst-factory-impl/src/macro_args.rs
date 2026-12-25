@@ -110,14 +110,13 @@ impl Parse for MacroArgs {
 
         // The optional factory name is positional: when present it must be the
         // first argument. Every other option may appear in any order.
-        if input.peek(Ident) {
-            let ahead = input.fork();
-            let ident = ahead.parse::<Ident>()?;
-            if !is_reserved_keyword(&ident) {
-                result.base_factory_name = ident;
-                input.advance_to(&ahead);
-                consume_trailing_comma(input, "factory name")?;
-            }
+        let ahead = input.fork();
+        if let Ok(ident) = ahead.parse::<Ident>()
+            && !is_reserved_keyword(&ident)
+        {
+            result.base_factory_name = ident;
+            input.advance_to(&ahead);
+            consume_trailing_comma(input, "factory name")?;
         }
 
         let mut seen_visibility = false;
@@ -137,8 +136,7 @@ impl Parse for MacroArgs {
                 continue;
             }
 
-            if input.peek(Ident) {
-                let ident = input.parse::<Ident>()?;
+            if let Ok(ident) = input.parse::<Ident>() {
                 match ident.to_string().as_str() {
                     "destructurer" => {
                         result.base_destructurer_name = parse_keyword_value(input, "destructurer", &mut seen_destructurer, &ident)?;
@@ -172,10 +170,6 @@ impl Parse for MacroArgs {
 
 impl MacroArgs {
     pub(crate) fn parse(attr_args: TokenStream) -> SynResult<Self> {
-        if attr_args.is_empty() {
-            Ok(Self::default())
-        } else {
-            syn::parse2(attr_args)
-        }
+        syn::parse2(attr_args)
     }
 }
