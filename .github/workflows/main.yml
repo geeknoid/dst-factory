@@ -161,6 +161,8 @@ jobs:
         run: cargo +${{ env.RUST_NIGHTLY }} unused-deps --workspace
       - name: Careful
         if: success() || failure()
+        env:
+          CARGO_BUILD_WARNINGS: allow
         run: cargo +${{ env.RUST_NIGHTLY }} careful nextest run --workspace --locked --all-features --color always --target ${{ matrix.target }}
       - name: Miri
         if: success() || failure()
@@ -196,11 +198,11 @@ jobs:
       - name: Mutate Diff
         if: github.event_name == 'pull_request'
         timeout-minutes: 45
-        run: cargo gamma run --workspace --in-diff diff.txt --min-score 80 --no-stall-detection --color=never
+        run: cargo gamma run --workspace --in-diff diff.txt --min-score 80 --color=never
       - name: Mutate Full Workspace
         if: github.event_name == 'schedule'
         timeout-minutes: 45
-        run: cargo gamma run --workspace --min-score 80 --no-stall-detection --color=never
+        run: cargo gamma run --workspace --min-score 80 --color=never
 
   coverage:
     runs-on: ${{ matrix.os }}

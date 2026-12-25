@@ -78,6 +78,10 @@ fn slice_tail_all_flags_std() {
             "type Metadata = :: core :: primitive :: usize",
             "pub fn deserialize_arc",
             "pub fn deserialize_rc",
+            "impl < 'de > :: serde :: Deserialize < 'de > for :: std :: boxed :: Box < Packet > {",
+            "where __DstFactoryD : :: serde :: Deserializer < 'de > , {",
+            "Packet :: build (intermediate . id , intermediate . payload)",
+            "struct __PacketIntermediate {",
             ":: std :: vec :: Vec < u8 >",
             ":: std :: alloc :: handle_alloc_error",
             ":: std :: alloc :: dealloc",
@@ -202,6 +206,7 @@ fn str_tail_std_and_no_std_and_qualified() {
             "pub fn build_arena_arc (",
             "pub fn build_arena_box (",
             "pub fn build_arena_rc (",
+            "struct __LabelIntermediate < '__borrow > {",
             ":: std :: borrow :: Cow < '__borrow , str >",
             "# [serde (borrow)]",
             "& intermediate . text",
@@ -302,14 +307,25 @@ fn allocator_generic_and_param_collision_avoidance() {
         quote! {
             struct ConstAndArena<const A: usize> {
                 arena: [u8; A],
+                __arena: u8,
                 text: str,
             }
         },
     );
     assert_contains_all(
         &const_and_arena,
-        &["Alloc : :: core :: alloc :: Allocator", "__arena : & :: multitude :: Arena"],
+        &["Alloc : :: core :: alloc :: Allocator", "__arena0 : & :: multitude :: Arena"],
     );
+
+    let tail_collision = expand_str(
+        quote! {},
+        quote! {
+            struct TailAlloc {
+                alloc: [u8],
+            }
+        },
+    );
+    assert_contains_all(&tail_collision, &["allocator : A"]);
 }
 
 #[test]
@@ -335,6 +351,8 @@ fn generics_lifetimes_const_and_where_clause_in_serde() {
             "T : Default",
             "T : :: serde :: Deserialize < 'de >",
             "'de : 'a",
+            "where T : Default , T : :: serde :: Deserialize < 'de > , 'de : 'a {",
+            "where __DstFactoryD : :: serde :: Deserializer < 'de > , T : Default , T : :: serde :: Deserialize < 'de > , 'de : 'a ,",
             "__GenericBoxIntermediate < 'a , T , N >",
             "# [serde (rename_all = \"camelCase\")]",
         ],

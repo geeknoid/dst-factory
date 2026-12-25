@@ -781,6 +781,10 @@ fn into_arc_handles_zero_sized_box_allocation() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn into_arc_trait_object_preserves_drop_semantics() {
     let drops = Arc::new(AtomicUsize::new(0));
 
@@ -801,6 +805,10 @@ fn into_arc_trait_object_preserves_drop_semantics() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn into_rc_trait_object_preserves_behavior() {
     let boxed: Box<Node> = Node::build(6, FortyTwoProducer {});
     let local: Rc<Node> = Node::into_rc(boxed);
@@ -1482,6 +1490,10 @@ fn arc_build_with_too_few_items() {
 // Arc + trait object
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn arc_with_trait_object() {
     let a: Arc<Node> = Node::build_arc(33, FortyTwoProducer {});
     assert_eq!(a.producer.get_number(), 42);
@@ -1491,12 +1503,20 @@ fn arc_with_trait_object() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn arc_only_trait_dst_field() {
     let instance: Arc<OnlyTraitField> = OnlyTraitField::build_arc(TenProducer {});
     assert_eq!(instance.producer.get_number(), 10);
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn arc_with_lifetime_bound_trait_object() {
     let a: Arc<LifetimeBoundNode> = LifetimeBoundNode::build_arc(5, FortyTwoProducer {});
     assert_eq!(a.producer.get_number(), 42);
@@ -1506,6 +1526,10 @@ fn arc_with_lifetime_bound_trait_object() {
 // Arc + trait object with Drop (verifies mem::forget fix)
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn arc_trait_object_with_drop_impl() {
     let drops = Arc::new(AtomicUsize::new(0));
 
@@ -1549,6 +1573,10 @@ fn arc_shared_ownership_slice() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn arc_shared_ownership_trait() {
     let a: Arc<Node> = Node::build_arc(5, FortyTwoProducer {});
     let b = Arc::clone(&a);
@@ -1619,6 +1647,10 @@ fn arc_aligned_slice_struct() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn arc_aligned_trait_struct() {
     let instance: Arc<AlignedTraitStruct> = AlignedTraitStruct::build_arc(42, HundredProducer { payload: 100 });
 
@@ -1801,6 +1833,10 @@ fn rc_build_with_too_few_items() {
 // Rc + trait object
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn rc_with_trait_object() {
     let a: Rc<Node> = Node::build_rc(33, FortyTwoProducer {});
     assert_eq!(a.producer.get_number(), 42);
@@ -1810,12 +1846,20 @@ fn rc_with_trait_object() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn rc_only_trait_dst_field() {
     let instance: Rc<OnlyTraitField> = OnlyTraitField::build_rc(TenProducer {});
     assert_eq!(instance.producer.get_number(), 10);
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn rc_with_lifetime_bound_trait_object() {
     let a: Rc<LifetimeBoundNode> = LifetimeBoundNode::build_rc(5, FortyTwoProducer {});
     assert_eq!(a.producer.get_number(), 42);
@@ -1825,6 +1869,10 @@ fn rc_with_lifetime_bound_trait_object() {
 // Rc + trait object with Drop (verifies mem::forget fix)
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn rc_trait_object_with_drop_impl() {
     let drops = Arc::new(AtomicUsize::new(0));
 
@@ -1867,6 +1915,10 @@ fn rc_shared_ownership_slice() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn rc_shared_ownership_trait() {
     let a: Rc<Node> = Node::build_rc(5, FortyTwoProducer {});
     let b = Rc::clone(&a);
@@ -1929,6 +1981,10 @@ fn rc_aligned_slice_struct() {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn rc_aligned_trait_struct() {
     let instance: Rc<AlignedTraitStruct> = AlignedTraitStruct::build_rc(42, HundredProducer { payload: 100 });
 

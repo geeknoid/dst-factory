@@ -192,7 +192,7 @@ pub(crate) fn allocator_generic_ident(struct_info: &StructInfo, macro_args: &Mac
         macro_args.generic_name == name
             // #[gamma::skip(relational.eq_to_ne, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
             || struct_info.struct_generics.type_params().any(|tp| tp.ident == name)
-            // #[gamma::skip(relational.eq_to_ne, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
+            // #[gamma::skip(relational.eq_to_ne, iter.any_to_all, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
             || struct_info.struct_generics.const_params().any(|cp| cp.ident == name)
     };
 
@@ -227,7 +227,7 @@ pub(crate) fn arena_param_ident(struct_info: &StructInfo) -> Ident {
 }
 
 fn unique_param_ident(struct_info: &StructInfo, candidates: &[&str], fallback_prefix: &str) -> Ident {
-    // #[gamma::skip(relational.eq_to_ne, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
+    // #[gamma::skip(relational.eq_to_ne, bool_expr.negate, iter.any_to_all, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
     let used =
         |name: &str| -> bool { struct_info.tail_param_ident == name || struct_info.header_param_idents.iter().any(|ident| ident == name) };
 

@@ -162,6 +162,10 @@ struct TraitNode {
 }
 
 #[test]
+#[cfg_attr(
+    miri,
+    ignore = "upstream rustc/Miri ICE: layout mismatch for result of PtrMetadata on dyn Trait Arc/Rc::from_raw"
+)]
 fn zero_sized_trait_object_dropped_once() {
     TRAIT_DD.store(0, Ordering::Relaxed);
     {

@@ -1,8 +1,8 @@
 version: 4
 tool: cargo-gamma 0.9.0
 context:
-  repo_sha: ea65f05554b5246c30ea6ca9f7739425a273f30b
-  generated_on: 2026-12-24
+  repo_sha: 48f0c17ae1cc365dea2e69b730d03c4b2fc4e805
+  generated_on: 2026-12-25
 files:
 - path: crates/dst-factory-impl/src/arena.rs
   killers:
@@ -122,9 +122,6 @@ files:
     killer: 0
 - path: crates/dst-factory-impl/src/expand.rs
   killers:
-  - package: dst-factory
-    target: test:tests
-    test: error_paths
   - package: dst-factory-impl
     target: test:expansion
     test: allocator_generic_and_param_collision_avoidance
@@ -145,98 +142,89 @@ files:
     test: trait_object_tail_implicit_and_explicit_bounds_and_arena
   mutants:
   - id: 0028831ac5ab
-    killer: 5
+    killer: 4
   - id: 00be6d455c8e
-    killer: 3
+    killer: 2
   - id: 04ce4215743c
-    killer: 3
+    killer: 2
   - id: 08cb5cf38d2f
-    killer: 4
+    killer: 3
   - id: 122d8cf1ac28
-    killer: 6
+    killer: 5
   - id: 28d3ba55a940
-    killer: 4
+    killer: 3
   - id: 2e58e393d98e
-    killer: 4
+    killer: 3
   - id: 3d47739ccbf3
-    killer: 4
+    killer: 3
   - id: 43bd7d1a0b33
-    killer: 6
+    killer: 5
   - id: 4c129d6340ea
-    killer: 4
+    killer: 3
   - id: 50bcc02babcf
-    killer: 3
+    killer: 2
   - id: 5c1351f27ced
-    killer: 3
+    killer: 2
   - id: 61456756b4b9
-    killer: 5
+    killer: 4
   - id: 634bb0a000f5
-    killer: 3
+    killer: 2
   - id: 666496c4b1c8
-    killer: 3
+    killer: 2
   - id: 6826cfe61b79
-    killer: 4
+    killer: 3
   - id: 71149c3a09fc
-    killer: 4
+    killer: 3
   - id: 74d5d863b47d
-    killer: 4
-  - id: 76bc237e90c9
-    killer: 0
+    killer: 3
   - id: 7855a8ce63b9
-    killer: 4
+    killer: 3
   - id: 7ddf7a764298
-    killer: 4
+    killer: 3
   - id: 83608b33d0eb
-    killer: 4
+    killer: 3
   - id: 896df09b47e0
-    killer: 3
+    killer: 2
   - id: 8cd8458aadcb
-    killer: 3
+    killer: 2
   - id: 8dd672f2ad0e
-    killer: 2
-  - id: 8f4258732776
-    killer: 3
-  - id: 92570f9a8b49
-    killer: 4
-  - id: 95418f689f82
-    killer: 5
-  - id: ad2e7244e453
-    killer: 5
-  - id: b9435a82aa44
-    killer: 3
-  - id: bb2ac650f858
     killer: 1
-  - id: bbe96ab53a3f
-    killer: 4
-  - id: bdf735f0202b
-    killer: 4
-  - id: c35190dcb63d
-    killer: 0
-  - id: c43274d0abf0
-    killer: 4
-  - id: c676336c93c6
-    killer: 0
-  - id: cc6a60fc3727
+  - id: 8f4258732776
     killer: 2
+  - id: 92570f9a8b49
+    killer: 3
+  - id: 95418f689f82
+    killer: 4
+  - id: ad2e7244e453
+    killer: 4
+  - id: b9435a82aa44
+    killer: 2
+  - id: bb2ac650f858
+    killer: 0
+  - id: bbe96ab53a3f
+    killer: 3
+  - id: bdf735f0202b
+    killer: 3
+  - id: c43274d0abf0
+    killer: 3
+  - id: cc6a60fc3727
+    killer: 1
   - id: d00b7038e9b6
-    killer: 4
+    killer: 3
   - id: d0e43a22d37a
-    killer: 4
+    killer: 3
   - id: ee7e1e7a026b
-    killer: 3
+    killer: 2
   - id: ef9ef3308b5a
-    killer: 4
+    killer: 3
   - id: f512ff6055c2
-    killer: 3
+    killer: 2
   - id: fdf931510289
-    killer: 3
+    killer: 2
   - id: fe5a7ed33d67
-    killer: 6
+    killer: 5
 - path: crates/dst-factory-impl/src/factory.rs
   killers:
-  - package: dst-factory
-    target: test:tests
-    test: error_paths
   - package: dst-factory-impl
     target: test:expansion
     test: allocator_generic_and_param_collision_avoidance
@@ -257,94 +245,79 @@ files:
     test: trait_object_tail_implicit_and_explicit_bounds_and_arena
   mutants:
   - id: 01b04f342ec5
-    killer: 3
+    killer: 2
   - id: 07157652f5f0
-    killer: 5
+    killer: 4
   - id: 0b60b86eb677
-    killer: 6
+    killer: 5
   - id: 0fde144edf05
-    killer: 3
+    killer: 2
   - id: 10055812684f
-    killer: 6
+    killer: 5
   - id: 12e51c58fc4d
-    killer: 2
-  - id: 1ad93deecec3
-    killer: 3
-  - id: 3a73249cfb7a
-    killer: 5
-  - id: 3ad48d99264d
-    killer: 5
-  - id: 3ce158bc69ed
-    killer: 4
-  - id: 3eb761a65a9e
-    killer: 2
-  - id: 43bf47b7f945
-    killer: 3
-  - id: 44aa9158f3df
-    killer: 3
-  - id: 4666e13d1eea
-    killer: 2
-  - id: 4d4c4402aa7b
-    killer: 0
-  - id: 4f4fcb3a52f8
-    killer: 4
-  - id: 5ed4b4c7f174
-    killer: 5
-  - id: 639fac2f16f1
-    killer: 3
-  - id: 644ef0125168
-    killer: 0
-  - id: 6d5860aec73f
     killer: 1
+  - id: 1ad93deecec3
+    killer: 2
+  - id: 3a73249cfb7a
+    killer: 4
+  - id: 3ad48d99264d
+    killer: 4
+  - id: 3ce158bc69ed
+    killer: 3
+  - id: 3eb761a65a9e
+    killer: 1
+  - id: 43bf47b7f945
+    killer: 2
+  - id: 44aa9158f3df
+    killer: 2
+  - id: 4666e13d1eea
+    killer: 1
+  - id: 4f4fcb3a52f8
+    killer: 3
+  - id: 5ed4b4c7f174
+    killer: 4
+  - id: 639fac2f16f1
+    killer: 2
+  - id: 6d5860aec73f
+    killer: 0
   - id: 70da74b69dd0
-    killer: 2
+    killer: 1
   - id: 8396896dc881
-    killer: 4
+    killer: 3
   - id: 84ced2add66a
-    killer: 2
+    killer: 1
   - id: 84e8e40bb949
-    killer: 3
+    killer: 2
   - id: 90d4ea8362bd
-    killer: 3
+    killer: 2
   - id: a1789db0d20f
-    killer: 3
+    killer: 2
   - id: ac7bea704a5c
-    killer: 3
+    killer: 2
   - id: af201189e029
-    killer: 4
+    killer: 3
   - id: af661e997f3f
-    killer: 2
+    killer: 1
   - id: b3562e5070ca
-    killer: 3
-  - id: bfbebc9d7371
     killer: 2
+  - id: bfbebc9d7371
+    killer: 1
   - id: c0e5602c802b
-    killer: 3
-  - id: ca34c7812f65
-    killer: 0
+    killer: 2
   - id: d4e9f6684a1e
-    killer: 3
-  - id: d53cab4ccd8e
-    killer: 0
+    killer: 2
   - id: dabf8fc7d6f3
-    killer: 4
+    killer: 3
   - id: e6f9944e71b4
-    killer: 6
+    killer: 5
   - id: e9ea57f9647f
-    killer: 3
+    killer: 2
   - id: f27e915c7bbb
-    killer: 3
+    killer: 2
   - id: f2f962002c73
-    killer: 3
-  - id: f7734a9f7054
-    killer: 0
-  - id: fb62bc482390
-    killer: 0
+    killer: 2
 - path: crates/dst-factory-impl/src/layout.rs
   killers:
-  - package: dst-factory
-    target: test:tests
-    test: error_paths
   - package: dst-factory-impl
     target: test:expansion
     test: custom_names_and_tuple_struct
@@ -356,118 +329,111 @@ files:
     test: slice_tail_no_std_and_packed
   mutants:
   - id: 00decc16b23e
-    killer: 3
+    killer: 2
   - id: 07fa75fff8d4
-    killer: 3
+    killer: 2
   - id: 07fdbf0f01c2
-    killer: 3
+    killer: 2
   - id: 0c3e64468eca
-    killer: 3
+    killer: 2
   - id: 135b80da3bf8
-    killer: 3
+    killer: 2
   - id: 168d803eb9cb
-    killer: 2
-  - id: 19dbccfe1d6f
-    killer: 2
-  - id: 1a7cef72d3d6
-    killer: 3
-  - id: 260e4db40d7a
-    killer: 3
-  - id: 30fefc929f14
-    killer: 0
-  - id: 39756062a76c
-    killer: 0
-  - id: 41398578143b
-    killer: 3
-  - id: 48c1b43201b8
-    killer: 2
-  - id: 4b406f16d488
-    killer: 3
-  - id: 4c4ccccfa036
-    killer: 3
-  - id: 4f082eb1eee8
     killer: 1
+  - id: 19dbccfe1d6f
+    killer: 1
+  - id: 1a7cef72d3d6
+    killer: 2
+  - id: 260e4db40d7a
+    killer: 2
+  - id: 41398578143b
+    killer: 2
+  - id: 48c1b43201b8
+    killer: 1
+  - id: 4b406f16d488
+    killer: 2
+  - id: 4c4ccccfa036
+    killer: 2
+  - id: 4f082eb1eee8
+    killer: 0
   - id: 596232f029f6
-    killer: 3
+    killer: 2
   - id: 5978a0562661
-    killer: 3
+    killer: 2
   - id: 5aaa1af35df3
-    killer: 3
+    killer: 2
   - id: 5c3a19111017
-    killer: 3
+    killer: 2
   - id: 64f375e7832f
-    killer: 3
+    killer: 2
   - id: 69814596f7af
-    killer: 3
+    killer: 2
   - id: 6e21881b19bd
-    killer: 3
+    killer: 2
   - id: 72c72526afd9
-    killer: 3
+    killer: 2
   - id: 758c9ac419d7
-    killer: 3
+    killer: 2
   - id: 77e6950f04ba
-    killer: 3
+    killer: 2
   - id: 784b027401f8
-    killer: 3
+    killer: 2
+  - id: 795af81074d8
+    killer: 2
   - id: 7d555550c876
-    killer: 3
+    killer: 2
   - id: 81ffb95315ff
-    killer: 3
-  - id: 835255a1b570
-    killer: 3
+    killer: 2
   - id: 845c21f8faa5
-    killer: 3
+    killer: 2
   - id: 8797b80e42db
+    killer: 1
+  - id: 891ad7f30052
     killer: 2
   - id: 8a51307bc105
-    killer: 3
+    killer: 2
   - id: 9843adfbee71
-    killer: 2
-  - id: 9c53fccad73b
-    killer: 3
-  - id: 9e99fa7862a4
     killer: 1
-  - id: acf4b6171ed1
-    killer: 3
-  - id: ad724bb44e51
-    killer: 3
-  - id: adfae70700e7
+  - id: 9c53fccad73b
     killer: 2
-  - id: b00e78a378f4
-    killer: 2
-  - id: b631d4451b96
-    killer: 2
-  - id: b63ab35aba95
-    killer: 3
-  - id: bdffb70a4eb2
-    killer: 3
-  - id: c17e0775883a
-    killer: 3
-  - id: cc3314c85e7b
-    killer: 3
-  - id: d7fc6f11b7dc
-    killer: 2
-  - id: df9ab0612c96
-    killer: 3
-  - id: e42f997ba2be
-    killer: 2
-  - id: e548e87ed91a
-    killer: 2
-  - id: e63bc66f691c
-    killer: 2
-  - id: eb9a222752a8
-    killer: 3
-  - id: ebff8f8c372f
+  - id: 9e99fa7862a4
     killer: 0
+  - id: acf4b6171ed1
+    killer: 2
+  - id: ad724bb44e51
+    killer: 2
+  - id: adfae70700e7
+    killer: 1
+  - id: b00e78a378f4
+    killer: 1
+  - id: b631d4451b96
+    killer: 1
+  - id: bdffb70a4eb2
+    killer: 2
+  - id: c17e0775883a
+    killer: 2
+  - id: cc3314c85e7b
+    killer: 2
+  - id: d7fc6f11b7dc
+    killer: 1
+  - id: df9ab0612c96
+    killer: 2
+  - id: e42f997ba2be
+    killer: 1
+  - id: e548e87ed91a
+    killer: 1
+  - id: e63bc66f691c
+    killer: 1
+  - id: eb9a222752a8
+    killer: 2
+  - id: ebff8f8c372f
+    killer: 1
   - id: f583be638a2f
-    killer: 3
+    killer: 2
   - id: fa4882daa119
-    killer: 3
+    killer: 2
 - path: crates/dst-factory-impl/src/macro_args.rs
   killers:
-  - package: dst-factory
-    target: test:tests
-    test: error_paths
   - package: dst-factory-impl
     target: test:expansion
     test: allocator_generic_and_param_collision_avoidance
@@ -488,293 +454,237 @@ files:
     test: trait_object_tail_implicit_and_explicit_bounds_and_arena
   mutants:
   - id: 019f0b0db957
-    killer: 4
+    killer: 3
   - id: 03a54dfddc34
-    killer: 3
+    killer: 2
   - id: 058031dbdb6d
-    killer: 3
+    killer: 2
   - id: 06283dacbc11
-    killer: 4
+    killer: 3
   - id: 06caed9dfb2f
-    killer: 3
+    killer: 2
   - id: 06d11c80c42e
-    killer: 3
+    killer: 2
   - id: 072a1b97a616
-    killer: 3
+    killer: 2
   - id: 0742a16b6895
-    killer: 3
+    killer: 2
   - id: 078f4ff690d0
-    killer: 2
+    killer: 1
   - id: 08bfd157ac54
-    killer: 4
-  - id: 0a485ad0aaa8
-    killer: 0
+    killer: 3
   - id: 0f212da4cd62
-    killer: 3
+    killer: 2
   - id: 1092a19e7bf0
-    killer: 4
+    killer: 3
   - id: 1197bb708df3
-    killer: 3
+    killer: 2
   - id: 1468b5173f7d
-    killer: 3
-  - id: 14971c2a2a60
-    killer: 0
-  - id: 1591bf26e6ba
-    killer: 0
+    killer: 2
   - id: 168be8a9eb88
-    killer: 4
-  - id: 16e4937a4697
-    killer: 0
-  - id: 17d98390ff7c
-    killer: 0
+    killer: 3
   - id: 17e7b2ed40b5
-    killer: 2
+    killer: 1
   - id: 18785320fa39
-    killer: 4
+    killer: 3
   - id: 194c93550762
-    killer: 4
+    killer: 3
   - id: 1c88e11d1d88
-    killer: 4
+    killer: 3
   - id: 1fc44b65f075
-    killer: 3
+    killer: 2
   - id: 209a72e53f53
-    killer: 4
-  - id: 20bc2218a4e8
-    killer: 0
-  - id: 214b5b7c8260
-    killer: 0
-  - id: 21a9055bee01
-    killer: 0
+    killer: 3
   - id: 23c8f832582a
-    killer: 4
-  - id: 2476e90a8179
-    killer: 0
+    killer: 3
   - id: 26b53fa7885f
-    killer: 3
-  - id: '278158641e18'
-    killer: 0
+    killer: 2
   - id: 2911ca82a792
-    killer: 3
+    killer: 2
   - id: 2fd45d3bad97
-    killer: 4
+    killer: 3
   - id: 30dbd1e0820a
-    killer: 4
-  - id: 31c5573c74e4
-    killer: 0
+    killer: 3
   - id: 32688091d3db
-    killer: 4
+    killer: 3
   - id: 3323a6f798c2
-    killer: 2
+    killer: 1
   - id: 36245f745aa3
-    killer: 4
+    killer: 3
   - id: 3722776d253a
-    killer: 4
+    killer: 3
   - id: 3806b8d3d2e1
-    killer: 3
+    killer: 2
   - id: 394fcc7ba38f
-    killer: 1
+    killer: 0
   - id: 3a1b51170584
-    killer: 3
+    killer: 2
   - id: 3f490ec57943
-    killer: 3
+    killer: 2
   - id: 41685898b968
-    killer: 3
-  - id: 42740404c5cc
-    killer: 0
+    killer: 2
   - id: 438b33e073b2
-    killer: 3
+    killer: 2
   - id: 445d8e938385
-    killer: 3
+    killer: 2
   - id: 4be3061e121f
-    killer: 3
+    killer: 2
   - id: 4d5fd3f2022f
-    killer: 4
+    killer: 3
   - id: 50f1f1f51e91
-    killer: 4
+    killer: 3
   - id: 5125eb0c775d
-    killer: 3
+    killer: 2
   - id: 5212dfbe8c5d
-    killer: 4
+    killer: 3
   - id: 5add0f19ac3b
-    killer: 3
+    killer: 2
   - id: 5d7f78803fb9
-    killer: 3
+    killer: 2
   - id: 5e85b3f85e2e
-    killer: 3
+    killer: 2
   - id: 5eae44a12110
-    killer: 3
+    killer: 2
   - id: 62cbcf79439f
-    killer: 3
+    killer: 2
   - id: 670b43528b11
-    killer: 2
+    killer: 1
   - id: 682efbbd521c
-    killer: 4
+    killer: 3
   - id: 682f1f8391d3
-    killer: 3
+    killer: 2
   - id: 69b1efc8b847
-    killer: 3
+    killer: 2
   - id: 73577dc1b949
-    killer: 4
+    killer: 3
   - id: 74ac6b4f09bc
-    killer: 3
-  - id: 74dba96dadf3
-    killer: 0
-  - id: 7a37fa607edd
-    killer: 0
-  - id: 7ca8fc65d50b
-    killer: 0
+    killer: 2
   - id: 7d7e58a25219
-    killer: 4
-  - id: 7dc6a711feac
-    killer: 0
+    killer: 3
   - id: 7f4fd39c0345
-    killer: 3
-  - id: 853ceddae0ed
-    killer: 0
+    killer: 2
   - id: 862da057396e
-    killer: 2
+    killer: 1
   - id: 86b55d22e81b
-    killer: 2
+    killer: 1
   - id: 89587077505f
-    killer: 3
+    killer: 2
   - id: 8a8a606af567
-    killer: 2
-  - id: 8b07980b874b
-    killer: 0
+    killer: 1
   - id: 8c9bee763780
-    killer: 3
+    killer: 2
   - id: 8f326c2ab929
-    killer: 3
+    killer: 2
   - id: 8f97d8d7d59f
-    killer: 3
+    killer: 2
   - id: 91a5c3b1c3eb
-    killer: 3
-  - id: 9419e351c552
-    killer: 0
+    killer: 2
   - id: 957cc9899ad5
-    killer: 4
+    killer: 3
   - id: 990b81cd0656
-    killer: 4
+    killer: 3
   - id: 9a9eee3639bd
-    killer: 3
+    killer: 2
   - id: 9c8fb8a83246
-    killer: 3
+    killer: 2
   - id: 9d741fef2221
-    killer: 3
+    killer: 2
   - id: 9dbc63d278fc
-    killer: 3
-  - id: a2e7fc70c079
-    killer: 0
+    killer: 2
   - id: a5eb18ed8314
-    killer: 4
+    killer: 3
   - id: a63346c26099
-    killer: 2
+    killer: 1
   - id: a6e9c6e79d33
-    killer: 3
+    killer: 2
   - id: ac1e1e78b598
-    killer: 4
+    killer: 3
   - id: ace8b893ab08
-    killer: 4
+    killer: 3
   - id: acf2b2d81ab1
-    killer: 2
-  - id: ae58b61b9d12
-    killer: 0
+    killer: 1
   - id: b0c37e7278de
-    killer: 3
+    killer: 2
   - id: b2599eb207eb
-    killer: 3
+    killer: 2
   - id: b35f5f172f1d
-    killer: 2
+    killer: 1
   - id: b3a310e05793
-    killer: 2
-  - id: b559178e93f4
-    killer: 0
+    killer: 1
   - id: b67568afb15c
-    killer: 3
+    killer: 2
   - id: b6c1d6f39e75
-    killer: 3
+    killer: 2
   - id: b81875669b90
-    killer: 3
+    killer: 2
   - id: b958757f3024
-    killer: 6
-  - id: bb8ccbf6dacc
-    killer: 3
-  - id: bdb4c42fed98
-    killer: 3
-  - id: bed62c201d86
-    killer: 3
-  - id: bf78c6d09e77
-    killer: 4
-  - id: c0dbff8927b4
-    killer: 3
-  - id: c1e4fc93b333
-    killer: 3
-  - id: c1fd74239699
-    killer: 4
-  - id: c73d495d30c3
-    killer: 0
-  - id: cc941e86f324
-    killer: 3
-  - id: cc97c8a34d3a
-    killer: 0
-  - id: ce7a74d385c5
-    killer: 4
-  - id: d0b128550b87
-    killer: 4
-  - id: d31cfeb0d79d
-    killer: 1
-  - id: d3535d3196a3
-    killer: 4
-  - id: d64489b972c9
-    killer: 4
-  - id: d653cf71660f
-    killer: 3
-  - id: d70e371b6e2d
-    killer: 4
-  - id: d7b7b6b11a48
-    killer: 3
-  - id: d955c44f57b4
-    killer: 3
-  - id: da567aeea50d
-    killer: 0
-  - id: dbc3f33c2830
-    killer: 1
-  - id: df691818824b
-    killer: 4
-  - id: e4fdc53bc8e4
-    killer: 3
-  - id: e736fe904a8c
-    killer: 3
-  - id: ea5a7399c51d
-    killer: 0
-  - id: eac20c06d6bf
-    killer: 4
-  - id: eb1c0920187b
-    killer: 0
-  - id: ee5e4a179d2c
-    killer: 3
-  - id: f10c6aa8bebb
-    killer: 4
-  - id: f32d39f574b1
-    killer: 1
-  - id: f4a906b74a04
-    killer: 1
-  - id: f6f671039e53
     killer: 5
-  - id: f7919b1504f5
+  - id: bb8ccbf6dacc
+    killer: 2
+  - id: bdb4c42fed98
+    killer: 2
+  - id: bed62c201d86
+    killer: 2
+  - id: bf78c6d09e77
     killer: 3
-  - id: f8c473421366
+  - id: c0dbff8927b4
+    killer: 2
+  - id: c1e4fc93b333
+    killer: 2
+  - id: c1fd74239699
     killer: 3
-  - id: f8d03354b08c
+  - id: cc941e86f324
+    killer: 2
+  - id: ce7a74d385c5
+    killer: 3
+  - id: d0b128550b87
+    killer: 3
+  - id: d31cfeb0d79d
     killer: 0
+  - id: d3535d3196a3
+    killer: 3
+  - id: d64489b972c9
+    killer: 3
+  - id: d653cf71660f
+    killer: 2
+  - id: d70e371b6e2d
+    killer: 3
+  - id: d7b7b6b11a48
+    killer: 2
+  - id: d955c44f57b4
+    killer: 2
+  - id: dbc3f33c2830
+    killer: 0
+  - id: df691818824b
+    killer: 3
+  - id: e4fdc53bc8e4
+    killer: 2
+  - id: e736fe904a8c
+    killer: 2
+  - id: eac20c06d6bf
+    killer: 3
+  - id: ee5e4a179d2c
+    killer: 2
+  - id: f10c6aa8bebb
+    killer: 3
+  - id: f32d39f574b1
+    killer: 0
+  - id: f4a906b74a04
+    killer: 0
+  - id: f6f671039e53
+    killer: 4
+  - id: f7919b1504f5
+    killer: 2
+  - id: f8c473421366
+    killer: 2
   - id: fb00096b1df3
-    killer: 3
+    killer: 2
   - id: fc8ef1cd4329
-    killer: 4
-  - id: fcc272c14f1d
-    killer: 4
-  - id: ff89f67ca96a
     killer: 3
+  - id: fcc272c14f1d
+    killer: 3
+  - id: ff89f67ca96a
+    killer: 2
 - path: crates/dst-factory-impl/src/serde.rs
   killers:
   - package: dst-factory-impl
@@ -813,24 +723,34 @@ files:
     killer: 1
   - id: 31b18840e25a
     killer: 0
+  - id: 3cd8c45755ae
+    killer: 2
   - id: 475507bddd59
     killer: 1
   - id: 48ff0699d382
     killer: 2
   - id: 50ecccdaba3b
     killer: 1
+  - id: 560a9e907a9d
+    killer: 4
   - id: 64b2d1cd7f5d
     killer: 4
   - id: 650c25478716
     killer: 1
+  - id: 6522961efe58
+    killer: 4
   - id: 6640357b922a
     killer: 4
   - id: 6ac3737d02ab
+    killer: 4
+  - id: 6c95a27fab9d
     killer: 4
   - id: 6f805d830698
     killer: 0
   - id: 70c85a6ec812
     killer: 4
+  - id: 73c9f2eca6b4
+    killer: 1
   - id: 771265ef1ba8
     killer: 4
   - id: 77e42f3a11a1
@@ -843,14 +763,22 @@ files:
     killer: 1
   - id: 88aab8832ca4
     killer: 1
+  - id: 8d531aa26d6e
+    killer: 1
   - id: 98bd999333f2
     killer: 1
+  - id: 9f690c7a3ef1
+    killer: 2
   - id: b40d9de3c268
     killer: 1
   - id: bb8c15113acb
     killer: 3
   - id: bd2ec478581e
     killer: 4
+  - id: c00635735de7
+    killer: 2
+  - id: c5b84805c7d3
+    killer: 2
   - id: cf8df177f0c5
     killer: 1
   - id: d2d0102e4820
@@ -859,17 +787,20 @@ files:
     killer: 4
   - id: d5f2f6349771
     killer: 1
+  - id: d73ea213c43d
+    killer: 1
   - id: db51ce2f1bff
     killer: 4
+  - id: de7b637cf00a
+    killer: 1
   - id: e98f47d0275b
     killer: 4
   - id: f88edb61fb96
     killer: 1
+  - id: f8f680be0b52
+    killer: 2
 - path: crates/dst-factory-impl/src/struct_info.rs
   killers:
-  - package: dst-factory
-    target: test:tests
-    test: error_paths
   - package: dst-factory-impl
     target: test:expansion
     test: allocator_generic_and_param_collision_avoidance
@@ -893,207 +824,211 @@ files:
     test: trait_object_tail_implicit_and_explicit_bounds_and_arena
   mutants:
   - id: 00007c9abf80
-    killer: 3
+    killer: 2
   - id: 00b21ff08d97
-    killer: 1
+    killer: 0
   - id: 056048fed24b
-    killer: 0
+    killer: 3
   - id: 0b5fb47ab2e2
-    killer: 7
+    killer: 6
   - id: 0b9588357818
-    killer: 5
-  - id: '0e8351401095'
-    killer: 1
-  - id: 129236c751a4
-    killer: 1
-  - id: 17e17d570ffc
-    killer: 1
-  - id: 191f94f9b127
-    killer: 1
-  - id: 1cdcbace25f9
-    killer: 2
-  - id: 1ce282357bb8
-    killer: 3
-  - id: 1e1b048ec394
+    killer: 4
+  - id: 12d66a4ea7aa
     killer: 0
-  - id: 21e8bf15bc77
-    killer: 5
-  - id: 23b7118e4068
-    killer: 5
-  - id: 26ce3dc9900d
-    killer: 5
-  - id: 28611564340a
+  - id: 1cdcbace25f9
     killer: 1
-  - id: 2d571f0877ff
-    killer: 1
-  - id: 312432f5483b
-    killer: 4
-  - id: 33d0ef70de06
-    killer: 1
-  - id: '345748304059'
-    killer: 1
-  - id: 34a4d80897ad
-    killer: 5
-  - id: 38892f386061
-    killer: 1
-  - id: 3a54002cd04f
-    killer: 3
-  - id: 3df51d5ae92f
-    killer: 1
-  - id: 3e2625f6f70a
-    killer: 1
-  - id: 4114b261d071
-    killer: 7
-  - id: 42704712ef4e
-    killer: 1
-  - id: 454fa8f2380d
-    killer: 3
-  - id: 458c0c35ed58
-    killer: 1
-  - id: 4e7ee957642c
-    killer: 7
-  - id: 5102bf3fa2ee
-    killer: 4
-  - id: 552664b7d4f0
-    killer: 5
-  - id: 57973b5a2a3a
-    killer: 1
-  - id: 5a8d73b6bc10
-    killer: 3
-  - id: 65dbc718f683
-    killer: 3
-  - id: 69e4f5ea99f7
-    killer: 3
-  - id: 6b689a8c9968
-    killer: 7
-  - id: 6cdad482b50c
-    killer: 1
-  - id: 709d31d22b64
-    killer: 1
-  - id: 72dfda266572
+  - id: 1ce282357bb8
     killer: 2
-  - id: 76358a0632d8
-    killer: 1
-  - id: 76a5c91ee0fa
+  - id: 1e1b048ec394
+    killer: 3
+  - id: 21e8bf15bc77
+    killer: 4
+  - id: 23b7118e4068
+    killer: 4
+  - id: 26ce3dc9900d
+    killer: 4
+  - id: 28611564340a
+    killer: 0
+  - id: 312432f5483b
+    killer: 3
+  - id: 33d0ef70de06
+    killer: 0
+  - id: '345748304059'
+    killer: 0
+  - id: 34a4d80897ad
+    killer: 4
+  - id: 35bcecb1cab6
+    killer: 0
+  - id: 38892f386061
+    killer: 0
+  - id: 3a54002cd04f
+    killer: 2
+  - id: 3ad9af393fa9
+    killer: 0
+  - id: 3e2625f6f70a
+    killer: 0
+  - id: 4114b261d071
+    killer: 6
+  - id: 454fa8f2380d
+    killer: 2
+  - id: 4860a3cceeda
+    killer: 0
+  - id: 4e7ee957642c
+    killer: 6
+  - id: 5102bf3fa2ee
+    killer: 3
+  - id: 5397ac9d9094
+    killer: 0
+  - id: 552664b7d4f0
+    killer: 4
+  - id: 57973b5a2a3a
+    killer: 0
+  - id: 5a8d73b6bc10
+    killer: 2
+  - id: 65dbc718f683
+    killer: 2
+  - id: 69e4f5ea99f7
+    killer: 2
+  - id: 6b1de3dd92d5
+    killer: 0
+  - id: 6b689a8c9968
+    killer: 6
+  - id: 6bc1c3d76a16
+    killer: 0
+  - id: 6cdad482b50c
+    killer: 0
+  - id: 6d8d3350498b
+    killer: 0
+  - id: 70efa8b204c9
+    killer: 0
+  - id: 72dfda266572
     killer: 1
   - id: 778abdfce6ef
-    killer: 5
+    killer: 4
   - id: 77b208b4fa6b
-    killer: 3
+    killer: 2
   - id: 79193b2c9b74
-    killer: 4
+    killer: 3
   - id: 7cf85f592b12
-    killer: 1
-  - id: 825c0c62bfc1
-    killer: 3
-  - id: 848493279aae
-    killer: 5
-  - id: 85c82382d7ff
-    killer: 4
-  - id: 878925dbd5ac
-    killer: 3
-  - id: 88d9a3090e80
-    killer: 4
-  - id: 8d55085f9869
-    killer: 3
-  - id: 8dc1d4d539cc
-    killer: 1
-  - id: 8dc7d226ec91
-    killer: 6
-  - id: 8e1052a33b1b
-    killer: 3
-  - id: 8ff001405932
-    killer: 5
-  - id: 94c7a7a03cf4
-    killer: 4
-  - id: 96d51bb913f7
-    killer: 1
-  - id: 986afd350659
-    killer: 1
-  - id: 9b94f57ebdc4
-    killer: 5
-  - id: 9fa69ad45b1f
-    killer: 1
-  - id: 9fc164c9568a
-    killer: 7
-  - id: a0b82f24f6ae
-    killer: 4
-  - id: a42023b98197
-    killer: 3
-  - id: a930cec7743f
-    killer: 1
-  - id: aae46e45ea60
-    killer: 5
-  - id: ad6d3d841d42
-    killer: 1
-  - id: b320f7bd6a25
-    killer: 2
-  - id: b330233bbe78
-    killer: 1
-  - id: b3a72b43d080
-    killer: 6
-  - id: b496b3705d14
-    killer: 3
-  - id: b63e9f0928fe
-    killer: 1
-  - id: b6cbbfd6ea53
-    killer: 1
-  - id: bb6d0c001e9f
-    killer: 1
-  - id: bdb061175164
-    killer: 7
-  - id: c983a8639b9c
     killer: 0
-  - id: cb1b84a7ace5
-    killer: 3
-  - id: ce3d6c6468d5
-    killer: 3
-  - id: d211c999e7c4
-    killer: 5
-  - id: d509c4339213
-    killer: 1
-  - id: d604e655adec
-    killer: 3
-  - id: dda43b055da9
-    killer: 3
-  - id: de4e0ecdff09
-    killer: 4
-  - id: df77a8ef1273
-    killer: 1
-  - id: e06c4f725573
-    killer: 5
-  - id: e84e7940d6e0
-    killer: 5
-  - id: e8ebd237d1ab
-    killer: 1
-  - id: e9fa4838a2d1
-    killer: 1
-  - id: eaaecb4c00e8
-    killer: 4
-  - id: ed02fe8a2575
-    killer: 5
-  - id: ee65dc902a9a
-    killer: 5
-  - id: f166e374a2b2
+  - id: 81c1e477e71c
+    killer: 0
+  - id: 825c0c62bfc1
     killer: 2
-  - id: f7a3389152aa
-    killer: 5
-  - id: f94963635774
+  - id: 8483c896169d
+    killer: 0
+  - id: 848493279aae
     killer: 4
-  - id: fb88e449fbb7
+  - id: 85c82382d7ff
     killer: 3
-  - id: fc9e457331d6
-    killer: 7
-  - id: fca952e60211
+  - id: 878925dbd5ac
+    killer: 2
+  - id: 88d9a3090e80
+    killer: 3
+  - id: 8d55085f9869
+    killer: 2
+  - id: 8dc1d4d539cc
+    killer: 0
+  - id: 8dc7d226ec91
+    killer: 5
+  - id: 8e1052a33b1b
+    killer: 2
+  - id: 8ff001405932
     killer: 4
-  - id: fcac2ae2ff31
-    killer: 1
-  - id: fcc3619b6a1b
-    killer: 1
-  - id: fd4c398429f5
+  - id: 94c7a7a03cf4
+    killer: 3
+  - id: 96d51bb913f7
+    killer: 0
+  - id: 9b94f57ebdc4
+    killer: 4
+  - id: 9fc164c9568a
     killer: 6
-  - id: feee3a806ea2
+  - id: a0b82f24f6ae
+    killer: 3
+  - id: a42023b98197
+    killer: 2
+  - id: a930cec7743f
+    killer: 0
+  - id: aae46e45ea60
+    killer: 4
+  - id: ad6d3d841d42
+    killer: 0
+  - id: ae59acfae3ca
+    killer: 0
+  - id: b320f7bd6a25
     killer: 1
+  - id: b330233bbe78
+    killer: 0
+  - id: b3a72b43d080
+    killer: 5
+  - id: b496b3705d14
+    killer: 2
+  - id: bb6d0c001e9f
+    killer: 0
+  - id: bcde187e962d
+    killer: 0
+  - id: bdb061175164
+    killer: 6
+  - id: c68cccd56dc5
+    killer: 0
+  - id: c983a8639b9c
+    killer: 3
+  - id: cb1b84a7ace5
+    killer: 2
+  - id: ce3d6c6468d5
+    killer: 2
+  - id: d211c999e7c4
+    killer: 4
+  - id: d509c4339213
+    killer: 0
+  - id: d604e655adec
+    killer: 2
+  - id: d7d7e27b13fe
+    killer: 0
+  - id: daa352c06be6
+    killer: 0
+  - id: dda43b055da9
+    killer: 2
+  - id: de4e0ecdff09
+    killer: 3
+  - id: df77a8ef1273
+    killer: 0
+  - id: e06c4f725573
+    killer: 4
+  - id: e84e7940d6e0
+    killer: 4
+  - id: e8ebd237d1ab
+    killer: 0
+  - id: eaaecb4c00e8
+    killer: 3
+  - id: eb8b35a94ea7
+    killer: 0
+  - id: ed02fe8a2575
+    killer: 4
+  - id: ee65dc902a9a
+    killer: 4
+  - id: f01d5d929269
+    killer: 0
+  - id: f166e374a2b2
+    killer: 1
+  - id: f4055f0a4e7e
+    killer: 0
+  - id: f7a3389152aa
+    killer: 4
+  - id: f94963635774
+    killer: 3
+  - id: fb88e449fbb7
+    killer: 2
+  - id: fc9e457331d6
+    killer: 6
+  - id: fca952e60211
+    killer: 3
+  - id: fcac2ae2ff31
+    killer: 0
+  - id: fd4c398429f5
+    killer: 5
+  - id: feee3a806ea2
+    killer: 0
 - path: crates/dst-factory-impl/src/traits.rs
   killers:
   - package: dst-factory-impl
@@ -1194,17 +1129,17 @@ generalized:
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 11
+      hits: 19
       misses: 8
-      measuredMs: 357
-      samples: 19
+      measuredMs: 530
+      samples: 27
       order: 3
     - candidate: 16
       seeds: 1
-      hits: 4
+      hits: 6
       misses: 5
-      measuredMs: 107
-      samples: 9
+      measuredMs: 138
+      samples: 11
       order: 8
     - candidate: 0
       seeds: 1
@@ -1218,10 +1153,10 @@ generalized:
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 12
+      hits: 22
       misses: 11
-      measuredMs: 359
-      samples: 23
+      measuredMs: 544
+      samples: 33
       order: 10
     - candidate: 0
       seeds: 1
@@ -1235,10 +1170,10 @@ generalized:
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 11
-      misses: 11
-      measuredMs: 415
-      samples: 22
+      hits: 19
+      misses: 13
+      measuredMs: 600
+      samples: 32
       order: 16
     - candidate: 0
       seeds: 1
@@ -1252,10 +1187,10 @@ generalized:
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 4
-      misses: 9
-      measuredMs: 122
-      samples: 13
+      hits: 6
+      misses: 13
+      measuredMs: 250
+      samples: 19
       order: 22
     - candidate: 0
       seeds: 1
@@ -1286,10 +1221,10 @@ generalized:
       order: 32
     - candidate: 13
       seeds: 1
-      hits: 7
-      misses: 3
-      measuredMs: 132
-      samples: 10
+      hits: 11
+      misses: 5
+      measuredMs: 235
+      samples: 16
       order: 37
   - file: crates/dst-factory-impl/src/arena.rs
     item: factory_for_slice_arg_ap
@@ -1303,10 +1238,10 @@ generalized:
       order: 42
     - candidate: 13
       seeds: 1
-      hits: 3
-      misses: 3
-      measuredMs: 53
-      samples: 6
+      hits: 11
+      misses: 9
+      measuredMs: 246
+      samples: 20
       order: 96
   - file: crates/dst-factory-impl/src/arena.rs
     item: factory_for_trait_arg_ap
@@ -1320,27 +1255,27 @@ generalized:
       order: 33
     - candidate: 16
       seeds: 1
-      hits: 2
+      hits: 8
       misses: 0
-      measuredMs: 15
-      samples: 2
+      measuredMs: 84
+      samples: 8
       order: 91
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: destructurer_iterator_drop_impl
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 14
-      misses: 5
-      measuredMs: 257
-      samples: 19
+      hits: 20
+      misses: 7
+      measuredMs: 420
+      samples: 27
       order: 10
     - candidate: 13
       seeds: 1
-      hits: 4
-      misses: 4
-      measuredMs: 126
-      samples: 8
+      hits: 6
+      misses: 6
+      measuredMs: 206
+      samples: 12
       order: 13
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: destructurer_iterator_type
@@ -1354,37 +1289,37 @@ generalized:
       order: 23
     - candidate: 13
       seeds: 1
-      hits: 13
-      misses: 9
-      measuredMs: 207
-      samples: 22
+      hits: 33
+      misses: 11
+      measuredMs: 601
+      samples: 44
       order: 80
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: destructurer_with_iter
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 10
+      hits: 16
       misses: 7
-      measuredMs: 309
-      samples: 17
+      measuredMs: 432
+      samples: 23
       order: 17
     - candidate: 14
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 41
+      samples: 2
       order: 97
   - file: crates/dst-factory-impl/src/box_ops.rs
     item: gen_clone
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 5
+      hits: 9
       misses: 4
-      measuredMs: 123
-      samples: 9
+      measuredMs: 171
+      samples: 13
       order: 6
     - candidate: 0
       seeds: 1
@@ -1398,10 +1333,10 @@ generalized:
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 20
-      misses: 13
-      measuredMs: 462
-      samples: 33
+      hits: 30
+      misses: 19
+      measuredMs: 714
+      samples: 49
       order: 28
     - candidate: 0
       seeds: 1
@@ -1415,41 +1350,41 @@ generalized:
     candidates:
     - candidate: 11
       seeds: 1
-      hits: 7
+      hits: 11
       misses: 0
-      measuredMs: 97
-      samples: 7
+      measuredMs: 203
+      samples: 11
       order: 58
   - file: crates/dst-factory-impl/src/expand.rs
     item: collect_factories
     candidates:
     - candidate: 9
       seeds: 1
-      hits: 3
-      misses: 38
-      measuredMs: 461
-      samples: 41
+      hits: 5
+      misses: 52
+      measuredMs: 700
+      samples: 57
       order: 2
     - candidate: 13
       seeds: 1
-      hits: 51
-      misses: 37
-      measuredMs: 960
-      samples: 88
+      hits: 77
+      misses: 51
+      measuredMs: 1677
+      samples: 128
       order: 4
     - candidate: 15
       seeds: 1
-      hits: 15
-      misses: 25
-      measuredMs: 438
-      samples: 40
+      hits: 23
+      misses: 39
+      measuredMs: 750
+      samples: 62
       order: 24
     - candidate: 16
       seeds: 1
-      hits: 11
-      misses: 22
-      measuredMs: 370
-      samples: 33
+      hits: 17
+      misses: 36
+      measuredMs: 598
+      samples: 53
       order: 31
     - candidate: 0
       seeds: 1
@@ -1460,44 +1395,44 @@ generalized:
       order: 35
     - candidate: 10
       seeds: 1
-      hits: 0
-      misses: 0
-      measuredMs: 0
-      samples: 0
+      hits: 4
+      misses: 14
+      measuredMs: 264
+      samples: 18
       order: 106
   - file: crates/dst-factory-impl/src/expand.rs
     item: make_dst_factory_impl
     candidates:
     - candidate: 11
       seeds: 1
-      hits: 43
+      hits: 65
       misses: 1
-      measuredMs: 861
-      samples: 44
+      measuredMs: 1265
+      samples: 66
       order: 40
     - candidate: 13
       seeds: 1
-      hits: 19
+      hits: 29
       misses: 4
-      measuredMs: 379
-      samples: 23
+      measuredMs: 513
+      samples: 33
       order: 48
   - file: crates/dst-factory-impl/src/factory.rs
     item: PtrKind::new_arc
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 4
-      misses: 22
-      measuredMs: 434
-      samples: 26
+      hits: 6
+      misses: 26
+      measuredMs: 556
+      samples: 32
       order: 2
     - candidate: 10
       seeds: 1
-      hits: 10
-      misses: 19
-      measuredMs: 357
-      samples: 29
+      hits: 16
+      misses: 23
+      measuredMs: 487
+      samples: 39
       order: 6
     - candidate: 0
       seeds: 1
@@ -1508,27 +1443,27 @@ generalized:
       order: 144
     - candidate: 13
       seeds: 1
-      hits: 0
-      misses: 0
-      measuredMs: 0
-      samples: 0
+      hits: 2
+      misses: 4
+      measuredMs: 90
+      samples: 6
       order: 315
   - file: crates/dst-factory-impl/src/factory.rs
     item: PtrKind::new_box
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 4
-      misses: 11
-      measuredMs: 240
-      samples: 15
+      hits: 6
+      misses: 15
+      measuredMs: 377
+      samples: 21
       order: 24
     - candidate: 9
       seeds: 1
-      hits: 4
-      misses: 10
-      measuredMs: 145
-      samples: 14
+      hits: 6
+      misses: 14
+      measuredMs: 219
+      samples: 20
       order: 26
     - candidate: 0
       seeds: 1
@@ -1542,17 +1477,17 @@ generalized:
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 4
-      misses: 22
-      measuredMs: 403
-      samples: 26
+      hits: 6
+      misses: 26
+      measuredMs: 534
+      samples: 32
       order: 4
     - candidate: 10
       seeds: 1
-      hits: 10
-      misses: 19
-      measuredMs: 335
-      samples: 29
+      hits: 16
+      misses: 23
+      measuredMs: 510
+      samples: 39
       order: 8
     - candidate: 0
       seeds: 1
@@ -1563,27 +1498,27 @@ generalized:
       order: 145
     - candidate: 13
       seeds: 1
-      hits: 0
-      misses: 0
-      measuredMs: 0
-      samples: 0
+      hits: 2
+      misses: 4
+      measuredMs: 86
+      samples: 6
       order: 307
   - file: crates/dst-factory-impl/src/factory.rs
     item: factory_for_iter_arg
     candidates:
     - candidate: 10
       seeds: 1
-      hits: 4
-      misses: 12
-      measuredMs: 194
-      samples: 16
+      hits: 6
+      misses: 18
+      measuredMs: 313
+      samples: 24
       order: 76
     - candidate: 13
       seeds: 1
-      hits: 9
-      misses: 11
-      measuredMs: 251
-      samples: 20
+      hits: 13
+      misses: 17
+      measuredMs: 394
+      samples: 30
       order: 78
     - candidate: 0
       seeds: 1
@@ -1597,10 +1532,10 @@ generalized:
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 19
-      misses: 7
-      measuredMs: 363
-      samples: 26
+      hits: 27
+      misses: 11
+      measuredMs: 535
+      samples: 38
       order: 49
     - candidate: 0
       seeds: 1
@@ -1614,10 +1549,10 @@ generalized:
     candidates:
     - candidate: 15
       seeds: 1
-      hits: 19
-      misses: 8
-      measuredMs: 341
-      samples: 27
+      hits: 27
+      misses: 12
+      measuredMs: 487
+      samples: 39
       order: 56
     - candidate: 0
       seeds: 1
@@ -1641,10 +1576,10 @@ generalized:
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 24
-      misses: 4
-      measuredMs: 286
-      samples: 28
+      hits: 34
+      misses: 6
+      measuredMs: 462
+      samples: 40
       order: 64
     - candidate: 0
       seeds: 1
@@ -1658,20 +1593,20 @@ generalized:
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 4
+      hits: 6
       misses: 0
-      measuredMs: 32
-      samples: 4
+      measuredMs: 58
+      samples: 6
       order: 44
   - file: crates/dst-factory-impl/src/factory.rs
     item: gen_into_rc
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 4
+      hits: 6
       misses: 0
-      measuredMs: 32
-      samples: 4
+      measuredMs: 54
+      samples: 6
       order: 46
   - file: crates/dst-factory-impl/src/factory.rs
     item: iter_fill_loop_tokens
@@ -1685,10 +1620,10 @@ generalized:
       order: 38
     - candidate: 13
       seeds: 1
-      hits: 5
-      misses: 2
-      measuredMs: 79
-      samples: 7
+      hits: 9
+      misses: 4
+      measuredMs: 156
+      samples: 13
       order: 192
   - file: crates/dst-factory-impl/src/factory.rs
     item: slice_copy_tokens
@@ -1712,20 +1647,20 @@ generalized:
       order: 141
     - candidate: 13
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 24
+      samples: 2
       order: 309
   - file: crates/dst-factory-impl/src/factory.rs
     item: trait_init_tokens
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 4
+      hits: 10
       misses: 9
-      measuredMs: 175
-      samples: 13
+      measuredMs: 247
+      samples: 19
       order: 32
     - candidate: 0
       seeds: 1
@@ -1739,30 +1674,30 @@ generalized:
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 73
-      samples: 9
+      measuredMs: 127
+      samples: 13
       order: 70
   - file: crates/dst-factory-impl/src/layout.rs
     item: alloc_zeroed_in
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 76
-      samples: 9
+      measuredMs: 135
+      samples: 13
       order: 73
   - file: crates/dst-factory-impl/src/layout.rs
     item: arc_alloc_and_init
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 16
-      measuredMs: 298
-      samples: 25
+      measuredMs: 354
+      samples: 29
       order: 4
     - candidate: 0
       seeds: 1
@@ -1773,27 +1708,27 @@ generalized:
       order: 134
     - candidate: 13
       seeds: 1
-      hits: 2
+      hits: 8
       misses: 1
-      measuredMs: 28
-      samples: 3
+      measuredMs: 160
+      samples: 9
       order: 233
     - candidate: 10
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 22
+      samples: 2
       order: 235
   - file: crates/dst-factory-impl/src/layout.rs
     item: arc_path
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 14
-      misses: 2
-      measuredMs: 326
-      samples: 16
+      hits: 20
+      misses: 4
+      measuredMs: 440
+      samples: 24
       order: 43
     - candidate: 0
       seeds: 1
@@ -1807,71 +1742,71 @@ generalized:
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 87
-      samples: 9
+      measuredMs: 137
+      samples: 13
       order: 67
   - file: crates/dst-factory-impl/src/layout.rs
     item: box_path
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 1
-      measuredMs: 92
-      samples: 10
+      measuredMs: 143
+      samples: 14
       order: 37
     - candidate: 13
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 89
-      samples: 9
+      measuredMs: 156
+      samples: 13
       order: 40
   - file: crates/dst-factory-impl/src/layout.rs
     item: dealloc_path
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 1
-      measuredMs: 115
-      samples: 10
+      measuredMs: 195
+      samples: 14
       order: 21
     - candidate: 13
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 93
-      samples: 9
+      measuredMs: 176
+      samples: 13
       order: 24
   - file: crates/dst-factory-impl/src/layout.rs
     item: drop_initialized_tail_loop
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 1
-      measuredMs: 94
-      samples: 10
+      measuredMs: 142
+      samples: 14
       order: 54
     - candidate: 13
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 85
-      samples: 9
+      measuredMs: 130
+      samples: 13
       order: 57
   - file: crates/dst-factory-impl/src/layout.rs
     item: global_path
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 14
-      misses: 4
-      measuredMs: 443
-      samples: 18
+      hits: 20
+      misses: 5
+      measuredMs: 594
+      samples: 25
       order: 27
     - candidate: 0
       seeds: 1
@@ -1880,35 +1815,42 @@ generalized:
       measuredMs: 892
       samples: 1
       order: 183
+    - candidate: 13
+      seeds: 1
+      hits: 1
+      misses: 0
+      measuredMs: 31
+      samples: 1
+      order: 292
   - file: crates/dst-factory-impl/src/layout.rs
     item: guard_in_type
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 0
-      measuredMs: 135
-      samples: 9
+      measuredMs: 179
+      samples: 13
       order: 64
   - file: crates/dst-factory-impl/src/layout.rs
     item: guard_type
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 14
+      hits: 20
       misses: 0
-      measuredMs: 128
-      samples: 14
+      measuredMs: 202
+      samples: 20
       order: 60
   - file: crates/dst-factory-impl/src/layout.rs
     item: handle_alloc_error_tokens
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 14
-      misses: 5
-      measuredMs: 299
-      samples: 19
+      hits: 20
+      misses: 7
+      measuredMs: 442
+      samples: 27
       order: 32
     - candidate: 0
       seeds: 1
@@ -1922,10 +1864,10 @@ generalized:
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 18
-      measuredMs: 357
-      samples: 27
+      measuredMs: 405
+      samples: 31
       order: 2
     - candidate: 0
       seeds: 1
@@ -1936,27 +1878,27 @@ generalized:
       order: 123
     - candidate: 10
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 22
+      samples: 2
       order: 239
     - candidate: 13
       seeds: 1
-      hits: 0
+      hits: 6
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 73
+      samples: 6
       order: 241
   - file: crates/dst-factory-impl/src/layout.rs
     item: rc_path
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 14
-      misses: 3
-      measuredMs: 266
-      samples: 17
+      hits: 20
+      misses: 5
+      measuredMs: 369
+      samples: 25
       order: 49
     - candidate: 0
       seeds: 1
@@ -1970,10 +1912,10 @@ generalized:
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 19
-      misses: 5
-      measuredMs: 263
-      samples: 24
+      hits: 27
+      misses: 7
+      measuredMs: 409
+      samples: 34
       order: 15
     - candidate: 0
       seeds: 1
@@ -2001,17 +1943,17 @@ generalized:
       order: 12
     - candidate: 13
       seeds: 1
-      hits: 61
+      hits: 89
       misses: 1
-      measuredMs: 773
-      samples: 62
+      measuredMs: 1271
+      samples: 90
       order: 21
     - candidate: 16
       seeds: 1
-      hits: 4
+      hits: 6
       misses: 0
-      measuredMs: 37
-      samples: 4
+      measuredMs: 63
+      samples: 6
       order: 34
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: <MacroArgs as Parse>::parse
@@ -2074,38 +2016,38 @@ generalized:
       order: 145
     - candidate: 13
       seeds: 1
-      hits: 79
-      misses: 84
-      measuredMs: 2491
-      samples: 163
+      hits: 127
+      misses: 142
+      measuredMs: 3814
+      samples: 269
       order: 159
     - candidate: 10
       seeds: 1
-      hits: 16
-      misses: 37
-      measuredMs: 683
-      samples: 53
+      hits: 26
+      misses: 95
+      measuredMs: 1623
+      samples: 121
       order: 274
     - candidate: 9
       seeds: 1
-      hits: 3
-      misses: 37
-      measuredMs: 617
-      samples: 40
+      hits: 5
+      misses: 95
+      measuredMs: 1567
+      samples: 100
       order: 289
     - candidate: 11
       seeds: 1
-      hits: 130
-      misses: 37
-      measuredMs: 2036
-      samples: 167
+      hits: 216
+      misses: 95
+      measuredMs: 3772
+      samples: 311
       order: 315
     - candidate: 14
       seeds: 1
-      hits: 2
-      misses: 18
-      measuredMs: 242
-      samples: 20
+      hits: 4
+      misses: 76
+      measuredMs: 1158
+      samples: 80
       order: 404
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: MacroArgs::parse
@@ -2119,10 +2061,10 @@ generalized:
       order: 188
     - candidate: 9
       seeds: 1
-      hits: 5
-      misses: 2
-      measuredMs: 128
-      samples: 7
+      hits: 9
+      misses: 4
+      measuredMs: 215
+      samples: 13
       order: 468
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: consume_trailing_comma
@@ -2136,17 +2078,17 @@ generalized:
       order: 167
     - candidate: 10
       seeds: 1
-      hits: 14
+      hits: 24
       misses: 1
-      measuredMs: 174
-      samples: 15
+      measuredMs: 334
+      samples: 25
       order: 442
     - candidate: 11
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 13
-      samples: 2
+      measuredMs: 38
+      samples: 4
       order: 450
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: is_reserved_keyword
@@ -2160,27 +2102,27 @@ generalized:
       order: 164
     - candidate: 9
       seeds: 1
-      hits: 5
+      hits: 9
       misses: 1
-      measuredMs: 60
-      samples: 6
+      measuredMs: 101
+      samples: 10
       order: 456
     - candidate: 10
       seeds: 1
-      hits: 2
+      hits: 4
       misses: 0
-      measuredMs: 12
-      samples: 2
+      measuredMs: 30
+      samples: 4
       order: 463
   - file: crates/dst-factory-impl/src/macro_args.rs
     item: parse_flag
     candidates:
     - candidate: 11
       seeds: 1
-      hits: 33
+      hits: 47
       misses: 2
-      measuredMs: 435
-      samples: 35
+      measuredMs: 631
+      samples: 49
       order: 172
     - candidate: 0
       seeds: 1
@@ -2222,30 +2164,30 @@ generalized:
       order: 85
     - candidate: 11
       seeds: 1
-      hits: 26
-      misses: 1
-      measuredMs: 333
-      samples: 27
+      hits: 44
+      misses: 3
+      measuredMs: 623
+      samples: 47
       order: 448
   - file: crates/dst-factory-impl/src/serde.rs
     item: build_de_where_predicates
     candidates:
     - candidate: 12
       seeds: 1
-      hits: 14
+      hits: 20
       misses: 0
-      measuredMs: 126
-      samples: 14
+      measuredMs: 207
+      samples: 20
       order: 43
   - file: crates/dst-factory-impl/src/serde.rs
     item: build_shadow_struct
     candidates:
     - candidate: 15
       seeds: 1
-      hits: 22
-      misses: 30
-      measuredMs: 687
-      samples: 52
+      hits: 37
+      misses: 41
+      measuredMs: 981
+      samples: 78
       order: 2
     - candidate: 0
       seeds: 1
@@ -2256,20 +2198,27 @@ generalized:
       order: 52
     - candidate: 12
       seeds: 1
-      hits: 0
-      misses: 2
-      measuredMs: 17
-      samples: 2
+      hits: 2
+      misses: 13
+      measuredMs: 146
+      samples: 15
       order: 158
+    - candidate: 13
+      seeds: 1
+      hits: 0
+      misses: 0
+      measuredMs: 0
+      samples: 0
+      order: 215
   - file: crates/dst-factory-impl/src/serde.rs
     item: build_shadow_type
     candidates:
     - candidate: 12
       seeds: 1
-      hits: 34
-      misses: 15
-      measuredMs: 591
-      samples: 49
+      hits: 48
+      misses: 23
+      measuredMs: 898
+      samples: 71
       order: 63
     - candidate: 0
       seeds: 1
@@ -2283,24 +2232,24 @@ generalized:
     candidates:
     - candidate: 11
       seeds: 1
-      hits: 4
-      misses: 40
-      measuredMs: 528
-      samples: 44
+      hits: 6
+      misses: 55
+      measuredMs: 774
+      samples: 61
       order: 6
     - candidate: 15
       seeds: 1
-      hits: 17
-      misses: 36
-      measuredMs: 626
-      samples: 53
+      hits: 25
+      misses: 51
+      measuredMs: 916
+      samples: 76
       order: 11
     - candidate: 12
       seeds: 1
-      hits: 14
-      misses: 32
-      measuredMs: 477
-      samples: 46
+      hits: 24
+      misses: 43
+      measuredMs: 719
+      samples: 67
       order: 28
     - candidate: 0
       seeds: 1
@@ -2309,43 +2258,50 @@ generalized:
       measuredMs: 406588
       samples: 25
       order: 57
+    - candidate: 13
+      seeds: 1
+      hits: 1
+      misses: 3
+      measuredMs: 52
+      samples: 4
+      order: 201
   - file: crates/dst-factory-impl/src/serde.rs
     item: serde_tail_spec
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
-      misses: 13
-      measuredMs: 291
-      samples: 22
+      hits: 13
+      misses: 14
+      measuredMs: 375
+      samples: 27
       order: 4
     - candidate: 13
       seeds: 1
-      hits: 4
-      misses: 13
-      measuredMs: 209
-      samples: 17
+      hits: 7
+      misses: 14
+      measuredMs: 269
+      samples: 21
       order: 8
     - candidate: 12
       seeds: 1
-      hits: 4
-      misses: 7
-      measuredMs: 111
-      samples: 11
+      hits: 6
+      misses: 8
+      measuredMs: 149
+      samples: 14
       order: 15
     - candidate: 15
       seeds: 1
-      hits: 24
-      misses: 5
-      measuredMs: 355
-      samples: 29
+      hits: 34
+      misses: 6
+      measuredMs: 479
+      samples: 40
       order: 18
     - candidate: 11
       seeds: 1
-      hits: 9
-      misses: 4
-      measuredMs: 121
-      samples: 13
+      hits: 13
+      misses: 5
+      measuredMs: 170
+      samples: 18
       order: 24
     - candidate: 0
       seeds: 1
@@ -2359,10 +2315,10 @@ generalized:
     candidates:
     - candidate: 10
       seeds: 1
-      hits: 4
+      hits: 6
       misses: 0
-      measuredMs: 52
-      samples: 4
+      measuredMs: 90
+      samples: 6
       order: 104
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: StructInfo<'a>::new
@@ -2376,48 +2332,48 @@ generalized:
       order: 40
     - candidate: 13
       seeds: 1
-      hits: 4
-      misses: 10
-      measuredMs: 169
-      samples: 14
+      hits: 6
+      misses: 12
+      measuredMs: 237
+      samples: 18
       order: 100
     - candidate: 11
       seeds: 1
-      hits: 13
-      misses: 5
-      measuredMs: 235
-      samples: 18
+      hits: 21
+      misses: 7
+      measuredMs: 394
+      samples: 28
       order: 252
     - candidate: 14
       seeds: 1
-      hits: 7
-      misses: 6
-      measuredMs: 143
-      samples: 13
+      hits: 11
+      misses: 8
+      measuredMs: 261
+      samples: 19
       order: 259
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: StructInfo<'a>::process_fields
     candidates:
     - candidate: 14
       seeds: 1
-      hits: 9
-      misses: 31
-      measuredMs: 565
-      samples: 40
+      hits: 13
+      misses: 38
+      measuredMs: 714
+      samples: 51
       order: 3
     - candidate: 11
       seeds: 1
-      hits: 45
-      misses: 27
-      measuredMs: 793
-      samples: 72
+      hits: 69
+      misses: 34
+      measuredMs: 1237
+      samples: 103
       order: 5
     - candidate: 9
       seeds: 1
-      hits: 4
-      misses: 26
-      measuredMs: 353
-      samples: 30
+      hits: 6
+      misses: 33
+      measuredMs: 517
+      samples: 39
       order: 8
     - candidate: 0
       seeds: 1
@@ -2428,34 +2384,41 @@ generalized:
       order: 14
     - candidate: 15
       seeds: 1
-      hits: 12
-      misses: 15
-      measuredMs: 302
-      samples: 27
+      hits: 18
+      misses: 22
+      measuredMs: 452
+      samples: 40
       order: 24
     - candidate: 10
       seeds: 1
-      hits: 8
-      misses: 15
-      measuredMs: 271
-      samples: 23
+      hits: 12
+      misses: 22
+      measuredMs: 403
+      samples: 34
       order: 29
+    - candidate: 13
+      seeds: 1
+      hits: 5
+      misses: 6
+      measuredMs: 144
+      samples: 11
+      order: 463
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: allocator_generic_ident
     candidates:
     - candidate: 9
       seeds: 1
-      hits: 88
-      misses: 6
-      measuredMs: 1051
-      samples: 94
+      hits: 130
+      misses: 8
+      measuredMs: 1671
+      samples: 138
       order: 108
     - candidate: 13
       seeds: 1
-      hits: 29
-      misses: 27
-      measuredMs: 1055
-      samples: 56
+      hits: 41
+      misses: 32
+      measuredMs: 1294
+      samples: 73
       order: 115
     - candidate: 0
       seeds: 1
@@ -2476,11 +2439,21 @@ generalized:
       order: 101
     - candidate: 9
       seeds: 1
-      hits: 60
+      hits: 64
       misses: 13
-      measuredMs: 747
-      samples: 73
+      measuredMs: 797
+      samples: 77
       order: 153
+  - file: crates/dst-factory-impl/src/struct_info.rs
+    item: arena_param_ident
+    candidates:
+    - candidate: 9
+      seeds: 1
+      hits: 1
+      misses: 0
+      measuredMs: 12
+      samples: 1
+      order: 594
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: has_repr_packed
     candidates:
@@ -2493,24 +2466,24 @@ generalized:
       order: 44
     - candidate: 14
       seeds: 1
-      hits: 38
-      misses: 15
-      measuredMs: 541
-      samples: 53
+      hits: 64
+      misses: 23
+      measuredMs: 1101
+      samples: 87
       order: 355
     - candidate: 13
       seeds: 1
-      hits: 4
-      misses: 16
-      measuredMs: 270
-      samples: 20
+      hits: 8
+      misses: 24
+      measuredMs: 492
+      samples: 32
       order: 363
     - candidate: 16
       seeds: 1
-      hits: 2
-      misses: 8
-      measuredMs: 122
-      samples: 10
+      hits: 4
+      misses: 16
+      measuredMs: 254
+      samples: 20
       order: 378
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: header_field_writes
@@ -2524,37 +2497,37 @@ generalized:
       order: 89
     - candidate: 13
       seeds: 1
-      hits: 7
-      misses: 6
-      measuredMs: 140
-      samples: 13
+      hits: 11
+      misses: 10
+      measuredMs: 260
+      samples: 21
       order: 151
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: header_params
     candidates:
     - candidate: 10
       seeds: 1
-      hits: 4
+      hits: 6
       misses: 0
-      measuredMs: 31
-      samples: 4
+      measuredMs: 56
+      samples: 6
       order: 137
   - file: crates/dst-factory-impl/src/struct_info.rs
     item: parse_trait_object
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 33
+      hits: 45
       misses: 4
-      measuredMs: 389
-      samples: 37
+      measuredMs: 648
+      samples: 49
       order: 69
     - candidate: 11
       seeds: 1
-      hits: 23
+      hits: 29
       misses: 13
-      measuredMs: 409
-      samples: 36
+      measuredMs: 482
+      samples: 42
       order: 72
     - candidate: 0
       seeds: 1
@@ -2563,35 +2536,45 @@ generalized:
       measuredMs: 10117
       samples: 1
       order: 98
+  - file: crates/dst-factory-impl/src/struct_info.rs
+    item: unique_param_ident
+    candidates:
+    - candidate: 9
+      seeds: 1
+      hits: 21
+      misses: 1
+      measuredMs: 281
+      samples: 22
+      order: 480
   - file: crates/dst-factory-impl/src/traits.rs
     item: header_bounds
     candidates:
     - candidate: 13
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 49
+      samples: 2
       order: 42
   - file: crates/dst-factory-impl/src/traits.rs
     item: merged_where_clause
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 14
-      misses: 5
-      measuredMs: 674
-      samples: 19
+      hits: 20
+      misses: 7
+      measuredMs: 884
+      samples: 27
       order: 2
   - file: crates/dst-factory-impl/src/traits.rs
     item: tail_bound
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 9
+      hits: 13
       misses: 5
-      measuredMs: 219
-      samples: 14
+      measuredMs: 269
+      samples: 18
       order: 8
     - candidate: 0
       seeds: 1
@@ -2602,27 +2585,27 @@ generalized:
       order: 26
     - candidate: 13
       seeds: 1
-      hits: 0
+      hits: 2
       misses: 0
-      measuredMs: 0
-      samples: 0
+      measuredMs: 24
+      samples: 2
       order: 40
   - file: crates/dst-factory-impl/src/traits.rs
     item: trait_where_clause
     candidates:
     - candidate: 16
       seeds: 1
-      hits: 14
+      hits: 20
       misses: 7
-      measuredMs: 319
-      samples: 21
+      measuredMs: 450
+      samples: 27
       order: 14
     - candidate: 13
       seeds: 1
-      hits: 1
+      hits: 5
       misses: 0
-      measuredMs: 26
-      samples: 1
+      measuredMs: 78
+      samples: 5
       order: 36
   binaries:
   - file: crates/dst-factory-impl/src/arena.rs
