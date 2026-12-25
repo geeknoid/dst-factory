@@ -133,8 +133,8 @@ fn serde_tail_spec(
                 vec_ty,
                 false,
                 base_name.clone(),
-                format_ident!("{base_name}_arc"),
-                format_ident!("{base_name}_rc"),
+                format_ident!("{}_arc", base_name),
+                format_ident!("{}_rc", base_name),
                 false,
             ))
         }
@@ -148,8 +148,8 @@ fn serde_tail_spec(
                 cow_ty,
                 true,
                 base_name.clone(),
-                format_ident!("{base_name}_arc"),
-                format_ident!("{base_name}_rc"),
+                format_ident!("{}_arc", base_name),
+                format_ident!("{}_rc", base_name),
                 true,
             ))
         }

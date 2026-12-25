@@ -145,14 +145,14 @@ fn destructurer_iterator_drop_impl(
 ) -> TokenStream {
     let drop_elem = if is_packed {
         quote! {
-            // SAFETY: `self.index < self.len`, so the element is initialized; `read_unaligned`
+            // SAFETY: `idx < len`, so the element is initialized; `read_unaligned`
             // moves it out to drop without requiring alignment.
-            let _ = unsafe { self.ptr.add(self.index).read_unaligned() };
+            let _ = unsafe { ptr.add(idx).read_unaligned() };
         }
     } else {
         quote! {
-            // SAFETY: `self.index < self.len`, so the element is properly aligned and initialized.
-            unsafe { ::core::ptr::drop_in_place(self.ptr.add(self.index)); }
+            // SAFETY: `idx < len`, so the element is properly aligned and initialized.
+            unsafe { ::core::ptr::drop_in_place(ptr.add(idx)); }
         }
     };
 
@@ -192,10 +192,40 @@ fn destructurer_iterator_drop_impl(
                 };
 
                 if ::core::mem::needs_drop::<#tail_type>() {
-                    while self.index < self.len {
-                        #drop_elem
-                        self.index += 1;
+                    struct RemainingGuard<'a, T> {
+                        ptr: *mut T,
+                        index: &'a mut usize,
+                        len: usize,
                     }
+
+                    impl<T> ::core::ops::Drop for RemainingGuard<'_, T> {
+                        #[allow(
+                            clippy::zst_offset,
+                            reason = "tail element type may be zero-sized in generic or ZST DST structs"
+                        )]
+                        fn drop(&mut self) {
+                            let ptr = self.ptr;
+                            while *self.index < self.len {
+                                let idx = *self.index;
+                                *self.index += 1;
+                                #drop_elem
+                            }
+                        }
+                    }
+
+                    let guard = RemainingGuard {
+                        ptr: self.ptr,
+                        index: &mut self.index,
+                        len: self.len,
+                    };
+                    let ptr = guard.ptr;
+                    let len = guard.len;
+                    while *guard.index < len {
+                        let idx = *guard.index;
+                        *guard.index += 1;
+                        #drop_elem
+                    }
+                    ::core::mem::forget(guard);
                 }
             }
         }
@@ -334,8 +364,11 @@ fn gen_direct_slice_clone_body(macro_args: &MacroArgs, struct_info: &StructInfo,
     let layout_tokens = slice_or_str_layout_for(elem_type, &target_ty);
     let tail_ident = &struct_info.tail_field_ident;
 
-    let cloned_header_idents: Vec<Ident> = (0..struct_info.header_field_idents.len())
-        .map(|i| format_ident!("__cloned_hdr_{i}"))
+    let cloned_header_idents: Vec<Ident> = struct_info
+        .header_field_idents
+        .iter()
+        .enumerate()
+        .map(|(i, _)| format_ident!("__cloned_hdr_{i}"))
         .collect();
     let clone_headers: Vec<TokenStream> = struct_info
         .header_field_idents

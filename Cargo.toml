@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/dst-factory", "crates/dst-factory-impl"]
 
 [workspace.package]
-version = "0.9.0"
+version = "0.9.1"
 authors = ["Martin Taillefer <martin@taillefer.org>"]
 edition = "2024"
 rust-version = "1.100.0"
@@ -12,7 +12,7 @@ repository = "https://github.com/geeknoid/dst-factory"
 
 [workspace.dependencies]
 bytemuck = { version = "1.25.2", default-features = false }
-dst-factory-impl = { version = "=0.9.0", path = "crates/dst-factory-impl", default-features = false }
+dst-factory-impl = { version = "=0.9.1", path = "crates/dst-factory-impl", default-features = false }
 multitude = { version = "0.16.1", default-features = false, features = ["dst"] }
 proc-macro2 = { version = "1.0.107", default-features = false, features = ["proc-macro"] }
 quote = { version = "1.0.47", default-features = false, features = ["proc-macro"] }

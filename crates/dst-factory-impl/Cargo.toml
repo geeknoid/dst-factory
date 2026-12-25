@@ -6,6 +6,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+readme = "../../README.md"
 description = "Implementation of the procedural macro for the dst-factory crate"
 categories = ["development-tools::procedural-macro-helpers", "memory-management", "no-std"]
 keywords = ["memory", "no-std", "ffi", "dst", "proc-macro"]

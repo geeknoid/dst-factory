@@ -198,11 +198,15 @@ jobs:
       - name: Mutate Diff
         if: github.event_name == 'pull_request'
         timeout-minutes: 45
-        run: cargo gamma run --workspace --in-diff diff.txt --min-score 80 --color=never
+        run: |
+          rm -rf target/cargo-gamma
+          cargo gamma run --workspace --in-diff diff.txt --min-score 100 --color=never
       - name: Mutate Full Workspace
         if: github.event_name == 'schedule'
         timeout-minutes: 45
-        run: cargo gamma run --workspace --min-score 80 --color=never
+        run: |
+          rm -rf target/cargo-gamma
+          cargo gamma run --workspace --min-score 100 --color=never
 
   coverage:
     runs-on: ${{ matrix.os }}
