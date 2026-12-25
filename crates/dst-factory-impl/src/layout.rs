@@ -288,26 +288,36 @@ pub(crate) fn arena_iter_guard_type(is_packed: bool) -> TokenStream {
     }
 }
 
-/// Emits `let mem_ptr = ...;` using `core::alloc::Allocator::allocate`.
+/// Emits `let mem_ptr = ...;` using `core::alloc::Allocator::allocate`, returning
+/// a dangling aligned pointer for zero-sized layouts so `Box` never leaks.
 pub(crate) fn alloc_in(no_std: bool, alloc_param: &Ident) -> TokenStream {
     let handle_alloc_error = handle_alloc_error_tokens(no_std);
 
     quote! {
-        let mem_ptr = match ::core::alloc::Allocator::allocate(&#alloc_param, layout) {
-            ::core::result::Result::Ok(ptr) => ptr.cast::<u8>().as_ptr(),
-            ::core::result::Result::Err(_) => #handle_alloc_error,
+        let mem_ptr = if layout.size() == 0 {
+            ::core::ptr::without_provenance_mut::<u8>(layout.align())
+        } else {
+            match ::core::alloc::Allocator::allocate(&#alloc_param, layout) {
+                ::core::result::Result::Ok(ptr) => ptr.cast::<u8>().as_ptr(),
+                ::core::result::Result::Err(_) => #handle_alloc_error,
+            }
         };
     }
 }
 
-/// Emits `let mem_ptr = ...;` using `core::alloc::Allocator::allocate_zeroed`.
+/// Emits `let mem_ptr = ...;` using `core::alloc::Allocator::allocate_zeroed`,
+/// returning a dangling aligned pointer for zero-sized layouts so `Box` never leaks.
 pub(crate) fn alloc_zeroed_in(no_std: bool, alloc_param: &Ident) -> TokenStream {
     let handle_alloc_error = handle_alloc_error_tokens(no_std);
 
     quote! {
-        let mem_ptr = match ::core::alloc::Allocator::allocate_zeroed(&#alloc_param, layout) {
-            ::core::result::Result::Ok(ptr) => ptr.cast::<u8>().as_ptr(),
-            ::core::result::Result::Err(_) => #handle_alloc_error,
+        let mem_ptr = if layout.size() == 0 {
+            ::core::ptr::without_provenance_mut::<u8>(layout.align())
+        } else {
+            match ::core::alloc::Allocator::allocate_zeroed(&#alloc_param, layout) {
+                ::core::result::Result::Ok(ptr) => ptr.cast::<u8>().as_ptr(),
+                ::core::result::Result::Err(_) => #handle_alloc_error,
+            }
         };
     }
 }

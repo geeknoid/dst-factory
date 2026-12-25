@@ -340,6 +340,24 @@ fn zst_dst_with_custom_allocator() {
     assert_eq!(iter.len(), 4);
     assert_eq!(iter.count(), 4);
 
+    assert_eq!(alloc.allocs(), 0);
+    assert_eq!(alloc.zeroed_allocs(), 0);
+    assert_eq!(alloc.live_bytes(), 0);
+}
+
+#[make_dst_factory]
+struct ConstGenericCollision<const A: usize> {
+    header: [u8; A],
+    tail: [u8],
+}
+
+#[test]
+fn const_generic_a_does_not_collide() {
+    let alloc = TrackingAllocator::default();
+    let boxed = ConstGenericCollision::<4>::build_from_slice_in([1, 2, 3, 4], &[5, 6], alloc.clone());
+    assert_eq!(boxed.header, [1, 2, 3, 4]);
+    assert_eq!(&boxed.tail, &[5, 6]);
+    drop(boxed);
     assert_eq!(alloc.live_bytes(), 0);
 }
 

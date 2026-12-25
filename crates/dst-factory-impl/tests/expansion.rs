@@ -296,6 +296,20 @@ fn allocator_generic_and_param_collision_avoidance() {
             "__alloc1 : __DstFactoryAlloc1",
         ],
     );
+
+    let const_and_arena = expand_str(
+        quote! { arena },
+        quote! {
+            struct ConstAndArena<const A: usize> {
+                arena: [u8; A],
+                text: str,
+            }
+        },
+    );
+    assert_contains_all(
+        &const_and_arena,
+        &["Alloc : :: core :: alloc :: Allocator", "__arena : & :: multitude :: Arena"],
+    );
 }
 
 #[test]

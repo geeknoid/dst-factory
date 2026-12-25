@@ -185,13 +185,15 @@ fn has_repr_packed(attrs: &[Attribute]) -> bool {
 }
 
 /// Returns a generic type parameter identifier for `Allocator` that does not
-/// collide with any type parameter on the struct or with the macro's generic
-/// parameter name.
+/// collide with any type or const parameter on the struct or with the macro's
+/// generic parameter name.
 pub(crate) fn allocator_generic_ident(struct_info: &StructInfo, macro_args: &MacroArgs) -> Ident {
     let used = |name: &str| -> bool {
         macro_args.generic_name == name
             // #[gamma::skip(relational.eq_to_ne, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
             || struct_info.struct_generics.type_params().any(|tp| tp.ident == name)
+            // #[gamma::skip(relational.eq_to_ne, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
+            || struct_info.struct_generics.const_params().any(|cp| cp.ident == name)
     };
 
     for candidate in ["A", "Alloc", "__Alloc", "__DstFactoryAlloc"] {
@@ -215,11 +217,21 @@ pub(crate) fn allocator_generic_ident(struct_info: &StructInfo, macro_args: &Mac
 /// Returns a function parameter identifier for the allocator argument that does
 /// not collide with any struct field parameter name.
 pub(crate) fn allocator_param_ident(struct_info: &StructInfo) -> Ident {
+    unique_param_ident(struct_info, &["alloc", "allocator", "__alloc"], "__alloc")
+}
+
+/// Returns a function parameter identifier for the arena argument that does not
+/// collide with any struct field parameter name.
+pub(crate) fn arena_param_ident(struct_info: &StructInfo) -> Ident {
+    unique_param_ident(struct_info, &["arena", "__arena"], "__arena")
+}
+
+fn unique_param_ident(struct_info: &StructInfo, candidates: &[&str], fallback_prefix: &str) -> Ident {
     // #[gamma::skip(relational.eq_to_ne, tag = "timeout", reason = "inverting match causes infinite fallback loop")]
     let used =
         |name: &str| -> bool { struct_info.tail_param_ident == name || struct_info.header_param_idents.iter().any(|ident| ident == name) };
 
-    for candidate in ["alloc", "allocator", "__alloc"] {
+    for candidate in candidates {
         if !used(candidate) {
             return format_ident!("{candidate}");
         }
@@ -227,7 +239,7 @@ pub(crate) fn allocator_param_ident(struct_info: &StructInfo) -> Ident {
 
     let mut idx = 0usize;
     loop {
-        let candidate = format!("__alloc{idx}");
+        let candidate = format!("{fallback_prefix}{idx}");
         // #[gamma::skip(cond.always_false, tag = "timeout", reason = "never breaking out of fallback loop causes infinite loop")]
         if !used(&candidate) {
             return format_ident!("{candidate}");

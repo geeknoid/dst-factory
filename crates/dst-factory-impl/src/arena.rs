@@ -7,7 +7,9 @@ use syn::{Ident, Index, Type};
 use crate::factory::slice_where_clause;
 use crate::layout::{arena_iter_guard_type, slice_or_str_layout, trait_layout_tokens};
 use crate::macro_args::MacroArgs;
-use crate::struct_info::{StructInfo, TailKind, TraitObjectInfo, args_tuple_assignment, header_field_writes, header_params};
+use crate::struct_info::{
+    StructInfo, TailKind, TraitObjectInfo, arena_param_ident, args_tuple_assignment, header_field_writes, header_params,
+};
 
 /// Encapsulates everything that varies between the `multitude` arena pointer
 /// types (`Arc`/`Box`/`Rc`) used by the `arena` flag's factory functions.
@@ -86,6 +88,7 @@ pub(crate) fn factory_for_str_arg_ap(macro_args: &MacroArgs, struct_info: &Struc
     let ptr_path = &ptr.ptr_path;
     let alloc_method = &ptr.alloc_method;
     let send_sync_where = ptr.send_sync_where();
+    let arena_param = arena_param_ident(struct_info);
 
     let factory_doc = format!(
         "Creates an instance of `{}<{struct_name}>` allocated in the given arena.\n\n\
@@ -97,16 +100,16 @@ pub(crate) fn factory_for_str_arg_ap(macro_args: &MacroArgs, struct_info: &Struc
     quote! {
         #[doc = #factory_doc]
         #visibility fn #factory_name(
-            arena: &::multitude::Arena,
+            #arena_param: &::multitude::Arena,
             #( #header_params, )*
             #tail_param: impl ::core::convert::AsRef<str>
         ) -> #ptr_path<Self> #send_sync_where {
-            Self::#inner_name(arena, #( #header_param_idents, )* #tail_param.as_ref())
+            Self::#inner_name(#arena_param, #( #header_param_idents, )* #tail_param.as_ref())
         }
 
         #[allow(clippy::let_unit_value, reason = "tuple assignment may bind unit values for zero-header structs")]
         fn #inner_name(
-            arena: &::multitude::Arena,
+            #arena_param: &::multitude::Arena,
             #( #header_params, )*
             #tail_param: &str
         ) -> #ptr_path<Self> #send_sync_where {
@@ -118,7 +121,7 @@ pub(crate) fn factory_for_str_arg_ap(macro_args: &MacroArgs, struct_info: &Struc
 
             // SAFETY: The closure initializes all header fields and all `len` bytes of the `str` tail.
             unsafe {
-                arena.#alloc_method::<Self>(layout, len, |dst_ptr| {
+                #arena_param.#alloc_method::<Self>(layout, len, |dst_ptr| {
                     let fat_ptr = ::core::ptr::slice_from_raw_parts_mut(dst_ptr.cast::<u8>(), len) as *mut Self;
                     #( #header_field_writes )*
                     // SAFETY: `fat_ptr` points to the arena-allocated `Self` storage.
@@ -157,6 +160,7 @@ pub(crate) fn factory_for_slice_arg_ap(
 
     let ptr_path = &ptr.ptr_path;
     let alloc_method = &ptr.alloc_method;
+    let arena_param = arena_param_ident(struct_info);
 
     let copy_tail = if struct_info.is_packed {
         quote! {
@@ -183,7 +187,7 @@ pub(crate) fn factory_for_slice_arg_ap(
         #[doc = #factory_doc]
         #[allow(clippy::let_unit_value, reason = "tuple assignment may bind unit values for zero-header structs")]
         #visibility fn #factory_name (
-            arena: &::multitude::Arena,
+            #arena_param: &::multitude::Arena,
             #( #header_params, )*
             #tail_param: &[#tail_elem_type]
         ) -> #ptr_path<Self> #factory_where_clause {
@@ -194,7 +198,7 @@ pub(crate) fn factory_for_slice_arg_ap(
 
             // SAFETY: The closure initializes all header fields and copies all `len` tail elements.
             unsafe {
-                arena.#alloc_method::<Self>(layout, len, |dst_ptr| {
+                #arena_param.#alloc_method::<Self>(layout, len, |dst_ptr| {
                     let fat_ptr = ::core::ptr::slice_from_raw_parts_mut(dst_ptr.cast::<#tail_elem_type>(), len) as *mut Self;
                     #( #header_field_writes )*
                     let tail_ptr = (&raw mut (*fat_ptr).#tail_field).cast::<#tail_elem_type>();
@@ -229,6 +233,7 @@ pub(crate) fn factory_for_iter_arg_ap(
     let ptr_path = &ptr.ptr_path;
     let alloc_method = &ptr.alloc_method;
     let send_sync_pred = ptr.send_sync_predicate();
+    let arena_param = arena_param_ident(struct_info);
 
     let write_elem = if struct_info.is_packed {
         quote! { ::core::ptr::write_unaligned(tail_ptr.add(guard.initialized), element); }
@@ -250,7 +255,7 @@ pub(crate) fn factory_for_iter_arg_ap(
         #[allow(clippy::let_unit_value, reason = "tuple assignment may bind unit values for zero-header structs")]
         #[allow(clippy::zst_offset, reason = "tail element type may be zero-sized in generic or ZST DST structs")]
         #visibility fn #factory_name <#iter_generic_param> (
-            arena: &::multitude::Arena,
+            #arena_param: &::multitude::Arena,
             #( #header_params, )*
             #tail_param: #iter_generic_param
         ) -> #ptr_path<Self>
@@ -268,7 +273,7 @@ pub(crate) fn factory_for_iter_arg_ap(
             // SAFETY: The closure initializes all `len` tail elements (verified against `guard.initialized`)
             // and all header fields, dropping any already-initialized tail elements if the iterator panics.
             unsafe {
-                arena.#alloc_method::<Self>(layout, len, |dst_ptr| {
+                #arena_param.#alloc_method::<Self>(layout, len, |dst_ptr| {
                     let fat_ptr = ::core::ptr::slice_from_raw_parts_mut(dst_ptr.cast::<#tail_type>(), len) as *mut Self;
                     let tail_ptr = (&raw mut (*fat_ptr).#tail_field).cast::<#tail_type>();
                     let mut guard = Guard { tail_ptr, initialized: 0 };
@@ -318,6 +323,7 @@ pub(crate) fn factory_for_trait_arg_ap(
     let ptr_path = &ptr.ptr_path;
     let alloc_method = &ptr.alloc_method;
     let send_sync_pred = ptr.send_sync_predicate();
+    let arena_param = arena_param_ident(struct_info);
 
     let write_tail = if struct_info.is_packed {
         quote! { ::core::ptr::write_unaligned(tail_ptr, s); }
@@ -340,7 +346,7 @@ pub(crate) fn factory_for_trait_arg_ap(
             reason = "dyn Trait wide-pointer metadata extraction requires transmute until core::ptr::from_raw_parts_mut stabilizes"
         )]
         #visibility fn #factory_name <#trait_generic> (
-            arena: &::multitude::Arena,
+            #arena_param: &::multitude::Arena,
             #( #header_params, )*
             #tail_param: #trait_generic
         ) -> #ptr_path<Self>
@@ -354,7 +360,7 @@ pub(crate) fn factory_for_trait_arg_ap(
 
             // SAFETY: The closure initializes all header fields and moves `s` into the tail field.
             unsafe {
-                arena.#alloc_method::<Self>(layout, metadata, |dst_ptr| {
+                #arena_param.#alloc_method::<Self>(layout, metadata, |dst_ptr| {
                     let fat_ptr = ::core::mem::transmute::<__DstFactoryRawTraitPtr, *mut Self>(__DstFactoryRawTraitPtr {
                         data: dst_ptr.cast::<u8>(),
                         vtable,

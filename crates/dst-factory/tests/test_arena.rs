@@ -469,3 +469,17 @@ fn arena_trait_object_non_zst_drop_runs_once() {
 
     assert_eq!(drops.load(Ordering::Relaxed), 1);
 }
+
+#[make_dst_factory(arena)]
+struct ArenaFieldCollision {
+    arena: u32,
+    text: str,
+}
+
+#[test]
+fn field_named_arena_does_not_collide() {
+    let arena = Arena::new();
+    let entry: MArc<ArenaFieldCollision> = ArenaFieldCollision::build_arena_arc(&arena, 42, "ok");
+    assert_eq!(entry.arena, 42);
+    assert_eq!(&entry.text, "ok");
+}
