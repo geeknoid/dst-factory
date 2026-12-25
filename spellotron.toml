@@ -1,0 +1,23 @@
+[vocabulary]
+domain-vocabularies = ["code", "rust"]
+words = [
+    "accessor",
+    "deallocated",
+    "deallocating",
+    "destructors",
+    "destructurer",
+    "dst",
+    "init",
+    "isize",
+    "lexicographically",
+    "mem",
+    "rdme",
+    "refcount",
+    "refcounts",
+    "traity",
+    "trybuild",
+    "tuply",
+    "uncallable",
+    "vtable",
+    "zeroable",
+]

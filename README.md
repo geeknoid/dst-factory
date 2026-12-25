@@ -4,7 +4,7 @@
 [![docs.rs](https://docs.rs/dst-factory/badge.svg)](https://docs.rs/dst-factory)
 [![CI](https://github.com/geeknoid/dst-factory/workflows/main/badge.svg)](https://github.com/geeknoid/dst-factory/actions)
 [![Coverage](https://codecov.io/gh/geeknoid/dst-factory/graph/badge.svg?token=FCUG0EL5TI)](https://codecov.io/gh/geeknoid/dst-factory)
-[![Minimum Supported Rust Version 1.90](https://img.shields.io/badge/MSRV-1.90-blue.svg)]()
+[![Minimum Supported Rust Version 1.100](https://img.shields.io/badge/MSRV-1.100-blue.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 * [Summary](#summary)
@@ -180,11 +180,11 @@ struct Node {
 
 // allocate an instance with one implementation of the trait
 let a = Node::build(33, FortyTwoProducer{});
-assert_eq!(42, a.producer.get_number());
+assert_eq!(a.producer.get_number(), 42);
 
 // allocate an instance with another implementation of the trait
 let b = Node::build(33, TenProducer{});
-assert_eq!(10, b.producer.get_number());
+assert_eq!(b.producer.get_number(), 10);
 ```
 
 Because DSTs don't have a known size at compile time, you can't store them on the stack,
@@ -198,8 +198,9 @@ The macro generates factory functions for three smart pointer types:
 | Pointer | Factory suffix | Use case |
 |---------|---------------|----------|
 | [`Box<T>`](https://doc.rust-lang.org/stable/alloc/boxed/struct.Box.html) | *(none)* | Unique ownership |
-| [`Arc<T>`](https://doc.rust-lang.org/stable/alloc/sync/struct.Arc.html) | `_arc` | Shared ownership, thread-safe (atomic refcount) |
-| [`Rc<T>`](https://doc.rust-lang.org/stable/alloc/rc/struct.Rc.html) | `_rc` | Shared ownership, single-threaded (non-atomic refcount) |
+| [`Box<T, A>`](https://doc.rust-lang.org/stable/alloc/boxed/struct.Box.html) | `_in` | Unique ownership in a custom `core::alloc::Allocator` |
+| [`Arc<T>`](https://doc.rust-lang.org/stable/alloc/rcs/arc/struct.Arc.html) | `_arc` | Shared ownership, thread-safe (atomic refcount) |
+| [`Rc<T>`](https://doc.rust-lang.org/stable/alloc/rcs/rc/struct.Rc.html) | `_rc` | Shared ownership, single-threaded (non-atomic refcount) |
 | [`multitude::Arc<T>`](https://docs.rs/multitude/latest/multitude/struct.Arc.html) | `_arena_arc` | Arena-allocated, shared, thread-safe (requires `arena` flag and the [`multitude`](https://crates.io/crates/multitude) crate) |
 | [`multitude::Box<T>`](https://docs.rs/multitude/latest/multitude/struct.Box.html) | `_arena_box` | Arena-allocated, unique ownership (requires `arena` flag) |
 | [`multitude::Rc<T>`](https://docs.rs/multitude/latest/multitude/struct.Rc.html) | `_arena_rc` | Arena-allocated, shared, single-threaded (requires `arena` flag) |
@@ -218,6 +219,10 @@ struct User {
 // Unique ownership
 let boxed: Box<User> = User::build(33, "Alice");
 
+// Unique ownership with a custom `core::alloc::Allocator`
+let boxed_in: Box<User, std::alloc::Global> = User::build_in(33, "Alice", std::alloc::Global);
+assert_eq!(&boxed_in.name, "Alice");
+
 // Thread-safe shared ownership
 let shared: Arc<User> = User::build_arc(33, "Bob");
 let clone = Arc::clone(&shared);
@@ -235,16 +240,16 @@ assert_eq!(&shared.name, "Dora");
 ```
 
 As shown above, in addition to the factory methods, the macro always generates the `into_arc` and `into_rc`
-associated functions that convert a `Box<Self>` into `Arc<Self>` or `Rc<Self>` while
-preserving the inline DST layout.
+associated functions that convert a `Box<Self, A>` (for any `A: core::alloc::Allocator`) into `Arc<Self>`
+or `Rc<Self>` while preserving the inline DST layout.
 
 ## Attribute Features
 
 The common use case for the #[[`macro@make_dst_factory`]] attribute is to not pass any arguments.
-This results in functions called `build`, `build_arc`, and `build_rc` when using a string
+This results in functions called `build`, `build_in`, `build_arc`, and `build_rc` when using a string
 or dynamic trait as the last field of the struct, and additionally `build_from_slice`,
-`build_arc_from_slice`, `build_rc_from_slice`, and `destructure` when using an array as the
-last field of the struct.
+`build_from_slice_in`, `build_arc_from_slice`, `build_rc_from_slice`, and `destructure` when using
+an array as the last field of the struct.
 
 The generated functions are private by default and have the following approximate signatures:
 
@@ -255,7 +260,16 @@ where
     G: IntoIterator<Item = last_field_type>,
     <G as IntoIterator>::IntoIter: ExactSizeIterator,
 
+fn build_in<G, A: Allocator>(field1, field2, ..., last_field: G, alloc: A) -> Box<Self, A>
+where
+    G: IntoIterator<Item = last_field_type>,
+    <G as IntoIterator>::IntoIter: ExactSizeIterator,
+
 fn build_from_slice(field1, field2, ..., last_field: &[last_field_type]) -> Box<Self>
+where
+    last_field_type: Copy + Sized;
+
+fn build_from_slice_in<A: Allocator>(field1, field2, ..., last_field: &[last_field_type], alloc: A) -> Box<Self, A>
 where
     last_field_type: Copy + Sized;
 
@@ -277,10 +291,14 @@ fn build_rc_from_slice(field1, field2, ..., last_field: &[last_field_type]) -> R
 where
     last_field_type: Copy + Sized;
 
-fn destructure(this: Box<Self>) -> (Type1, Type2, ..., SelfIter);
+fn destructure<A: Allocator>(this: Box<Self, A>) -> (Type1, Type2, ..., SelfIter<A>);
 
 // when zeroable flag is set (slice tails only, requires bytemuck)
 fn build_zeroed(field1, field2, ..., len: usize) -> Box<Self>
+where
+    last_field_type: bytemuck::Zeroable;
+
+fn build_zeroed_in<A: Allocator>(field1, field2, ..., len: usize, alloc: A) -> Box<Self, A>
 where
     last_field_type: bytemuck::Zeroable;
 
@@ -294,25 +312,30 @@ where
 
 // for strings
 fn build(field1, field2, ..., last_field: impl AsRef<str>) -> Box<Self>;
+fn build_in<A: Allocator>(field1, field2, ..., last_field: impl AsRef<str>, alloc: A) -> Box<Self, A>;
 fn build_arc(field1, field2, ..., last_field: impl AsRef<str>) -> Arc<Self>;
 fn build_rc(field1, field2, ..., last_field: impl AsRef<str>) -> Rc<Self>;
 
 // for trait objects
-fn build(field1, field2, ..., last_field: G) -> Box<Self>
+fn build<G>(field1, field2, ..., last_field: G) -> Box<Self>
 where
     G: TraitName + Sized;
 
-fn build_arc(field1, field2, ..., last_field: G) -> Arc<Self>
+fn build_in<G, A: Allocator>(field1, field2, ..., last_field: G, alloc: A) -> Box<Self, A>
 where
     G: TraitName + Sized;
 
-fn build_rc(field1, field2, ..., last_field: G) -> Rc<Self>
+fn build_arc<G>(field1, field2, ..., last_field: G) -> Arc<Self>
+where
+    G: TraitName + Sized;
+
+fn build_rc<G>(field1, field2, ..., last_field: G) -> Rc<Self>
 where
     G: TraitName + Sized;
 
 // generated for all DSTs
-fn into_arc(this: Box<Self>) -> Arc<Self>;
-fn into_rc(this: Box<Self>) -> Rc<Self>;
+fn into_arc<A: Allocator>(this: Box<Self, A>) -> Arc<Self>;
+fn into_rc<A: Allocator>(this: Box<Self, A>) -> Rc<Self>;
 ```
 
 The attribute lets you control the name of the generated functions, their
@@ -374,7 +397,7 @@ flags to generate these trait implementations:
 
 | Flag | Trait(s) generated | Notes |
 |------|-------------------|-------|
-| `clone` | `Clone` for `Box<T>` | Deep copy via factory function |
+| `clone` | `Clone` for `Box<T, A>` | Deep copy via `*_in` factory function (`A: Allocator + Clone`) |
 | `debug` | `Debug` for the struct | Named fields or tuple formatting |
 | `eq` | `PartialEq` and `Eq` for the struct | Compares all fields |
 | `ord` | `PartialOrd` and `Ord` for the struct | Compares all fields lexicographically |
@@ -414,8 +437,8 @@ To use this feature, add both `dst-factory` and `multitude` to your `Cargo.toml`
 
 ```toml
 [dependencies]
-dst-factory = "0.8"
-multitude = { version = "0.5", features = ["dst"] }
+dst-factory = "0.9"
+multitude = { version = "0.16", features = ["dst"] }
 ```
 
 Then use the `arena` flag:
@@ -489,6 +512,8 @@ regardless of the `arena` flag.
   trait must additionally be `Send + Sync`:
 
 ```rust
+use dst_factory::make_dst_factory;
+
 #[multitude::dst::pointee(crate = ::multitude::dst)]
 trait Renderer: Send + Sync {
     fn render(&self) -> &str;
@@ -503,9 +528,9 @@ struct Widget {
 
 ### Zero-Initialized Buffers
 
-When the last struct field is a `[T]`, the `zeroable` flag generates `build_zeroed`, `build_arc_zeroed`,
-and `build_rc_zeroed` factories that allocate the DST with a zero-initialized slice of a
-given length.
+When the last struct field is a `[T]`, the `zeroable` flag generates `build_zeroed`, `build_zeroed_in`,
+`build_arc_zeroed`, and `build_rc_zeroed` factories that allocate the DST with a zero-initialized slice
+of a given length.
 
 ```rust
 use dst_factory::make_dst_factory;
@@ -545,10 +570,10 @@ struct Message {
 
 // Serialize
 let msg = Message::build(1, "hello");
-let json = serde_json::to_string(&*msg).unwrap();
+let json = serde_json::to_string(&*msg)?;
 
 // Deserialize
-let restored: Box<Message> = serde_json::from_str(&json).unwrap();
+let restored: Box<Message> = serde_json::from_str(&json)?;
 assert_eq!(restored.id, 1);
 assert_eq!(&restored.text, "hello");
 ```
@@ -599,9 +624,12 @@ The #[[`macro@make_dst_factory`]] attribute produces a compile-time error if:
 - Its arguments are malformed (e.g., incorrect visibility keyword, too many arguments, etc.).
 - The struct has no fields.
 - The last field of the struct is not a slice (`[T]`), a string (`str`), or a trait object (`dyn Trait`).
-- The resulting struct exceeds the maximum size allowed of `isize::MAX`.
 - The `deserialize` or `clone` flags are used on a struct whose last field is a trait object.
 - The `zeroable` flag is used on a struct whose last field is not a slice (`[T]`).
+
+At runtime, generated factory methods panic if the resulting struct layout exceeds `isize::MAX`
+bytes, if an `ExactSizeIterator` yields a different number of items than reported by `len()`,
+or if allocation fails in `no_std` mode.
 
 ## Acknowledgments
 

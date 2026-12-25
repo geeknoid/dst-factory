@@ -1,0 +1,7 @@
+error[E0607]: cannot cast thin pointer `*const String` to wide pointer `*const [u8]`
+ --> tests/ui/bad_str.rs:6:1
+  |
+6 | #[make_dst_factory]
+  | ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the attribute macro `make_dst_factory` (in Nightly builds, run with -Z macro-backtrace for more info)

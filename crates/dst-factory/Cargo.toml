@@ -1,0 +1,30 @@
+[package]
+name = "dst-factory"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+description = "Rich support to safely create instances of Rust's Dynamically Sized Types"
+categories = ["memory-management", "no-std"]
+keywords = ["memory", "no-std", "ffi", "dst"]
+
+[lib]
+name = "dst_factory"
+path = "src/lib.rs"
+proc-macro = true
+
+[dependencies]
+dst-factory-impl = { workspace = true }
+
+[dev-dependencies]
+bytemuck = { workspace = true }
+multitude = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+trybuild = { workspace = true }
+
+[lints]
+workspace = true

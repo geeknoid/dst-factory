@@ -1,0 +1,43 @@
+error[E0277]: `Rc<u8>` cannot be sent between threads safely
+  --> tests/ui/trait_non_send.rs:22:57
+   |
+22 |     let _holder: Box<SyncHolder> = SyncHolder::build(1, NonSendWorker(Rc::new(7)));
+   |                                    -----------------    ^^^^^^^^^^^^^^^^^^^^^^^^^ `Rc<u8>` cannot be sent between threads safely
+   |                                    |
+   |                                    required by a bound introduced by this call
+   |
+   = help: within `NonSendWorker`, the trait `Send` is not implemented for `Rc<u8>`
+note: required because it appears within the type `NonSendWorker`
+  --> tests/ui/trait_non_send.rs:8:22
+   |
+ 8 | struct NonSendWorker(Rc<u8>);
+   |                      ^^^^^^ required by this field
+note: required by a bound in `SyncHolder::build`
+  --> tests/ui/trait_non_send.rs:18:26
+   |
+15 | #[make_dst_factory]
+...
+18 |     worker: dyn Worker + Send + Sync,
+   |                          ^^^^ required by this bound in `SyncHolder::build`
+
+error[E0277]: `Rc<u8>` cannot be shared between threads safely
+  --> tests/ui/trait_non_send.rs:22:57
+   |
+22 |     let _holder: Box<SyncHolder> = SyncHolder::build(1, NonSendWorker(Rc::new(7)));
+   |                                    -----------------    ^^^^^^^^^^^^^^^^^^^^^^^^^ `Rc<u8>` cannot be shared between threads safely
+   |                                    |
+   |                                    required by a bound introduced by this call
+   |
+   = help: within `NonSendWorker`, the trait `Sync` is not implemented for `Rc<u8>`
+note: required because it appears within the type `NonSendWorker`
+  --> tests/ui/trait_non_send.rs:8:22
+   |
+ 8 | struct NonSendWorker(Rc<u8>);
+   |                      ^^^^^^ required by this field
+note: required by a bound in `SyncHolder::build`
+  --> tests/ui/trait_non_send.rs:18:33
+   |
+15 | #[make_dst_factory]
+...
+18 |     worker: dyn Worker + Send + Sync,
+   |                                 ^^^^ required by this bound in `SyncHolder::build`
