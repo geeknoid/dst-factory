@@ -111,7 +111,9 @@ jobs:
           fi
       - name: Readme
         if: success() || failure()
-        run: cargo rdme --workspace-project dst-factory --check --no-fail-on-warnings --intralinks-toolchain ${{ env.RUST_NIGHTLY }}
+        run: |
+          cargo rdme install-rust-toolchain-for-intralinks
+          cargo rdme --workspace-project dst-factory --check --no-fail-on-warnings
 
   spell-check:
     runs-on: ubuntu-latest
